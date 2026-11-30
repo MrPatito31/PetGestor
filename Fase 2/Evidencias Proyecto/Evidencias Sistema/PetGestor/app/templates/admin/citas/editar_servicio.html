@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Editar Servicio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_servicios.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Editar <span>Servicio</span></h1>
+        <p class="admin-subtitle-sm">
+            ID #{{ servicio.id }} — {{ servicio.nombre }}
+        </p>
+    </div>
+    <a href="{{ url_for('admin_citas.servicios') }}" class="btn btn-ghost">← Volver al catálogo</a>
+</div>
+
+<div class="form-card-container">
+    <div class="card">
+        <div class="card-header">Editar información del servicio</div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Nombre del servicio *</label>
+                    <input type="text" name="nombre" value="{{ servicio.nombre }}"
+                           required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="3" class="form-control">{{ servicio.descripcion or '' }}</textarea>
+                </div>
+                <div class="form-grid-2cols">
+                    <div class="form-group">
+                        <label>Precio ($) *</label>
+                        <input type="number" name="precio" min="1" step="1"
+                               value="{{ "%.0f"|format(servicio.precio) }}"
+                               required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Duración (minutos) *</label>
+                        <input type="number" name="duracion_min" min="10" step="5"
+                               value="{{ servicio.duracion_min }}"
+                               required class="form-control">
+                    </div>
+                </div>
+                <div class="form-btn-actions">
+                    <button type="submit" class="btn btn-success">
+                        Guardar Cambios
+                    </button>
+                    <a href="{{ url_for('admin_citas.servicios') }}" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

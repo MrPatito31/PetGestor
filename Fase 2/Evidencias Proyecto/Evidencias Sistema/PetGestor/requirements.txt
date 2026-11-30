@@ -1,0 +1,33 @@
+# ─── Framework Web ────────────────────────────────────
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Werkzeug==3.0.3
+
+# ─── Base de datos ────────────────────────────────────
+PyMySQL==1.1.1
+cryptography==42.0.8          # Requerido por PyMySQL para autenticación
+
+# ─── Migraciones ──────────────────────────────────────
+Flask-Migrate==4.0.7
+
+# ─── Variables de entorno ─────────────────────────────
+python-dotenv==1.0.1
+
+# ─── Caché y Compresión ──────────────────────────────
+Flask-Caching==2.3.0           # In-process SimpleCache; sin dependencias extra
+Flask-Compress==1.17           # Compresión Gzip/Brotli de respuestas HTTP
+
+# ─── WhatsApp (UltraMsg) ─────────────────────────────
+requests==2.32.3
+
+# ─── IA — Previsualización de peinado ─────────────────
+openai>=1.0.0                 # SDK oficial de OpenAI (images.edit / gpt-image-1)
+Pillow>=10.0.0                # Procesamiento de imágenes (resize, conversión a PNG)
+
+# ─── Utilidades ───────────────────────────────────────
+python-dateutil==2.9.0.post0
+gunicorn==22.0.0
+qrcode>=8.0.0                 # Generación de códigos QR (Telegram bot linking)
+openpyxl>=3.1.0               # Exportación de reportes financieros a Excel (.xlsx)
+

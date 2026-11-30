@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Servicio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_servicios.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Nuevo <span>Servicio</span></h1>
+        <p>Agrega un servicio al catálogo</p>
+    </div>
+    <a href="{{ url_for('admin_citas.servicios') }}" class="btn btn-ghost">← Volver al catálogo</a>
+</div>
+
+<div class="form-card-container">
+    <div class="card">
+        <div class="card-header">Información del servicio</div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Nombre del servicio *</label>
+                    <input type="text" name="nombre" required class="form-control"
+                           placeholder="Ej. Baño básico, Corte sanitario...">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="3" class="form-control"
+                              placeholder="Detalle de lo que incluye el procedimiento..."></textarea>
+                </div>
+                <div class="form-grid-2cols">
+                    <div class="form-group">
+                        <label>Precio ($) *</label>
+                        <input type="number" name="precio" min="1" step="1" required
+                               class="form-control" placeholder="8000">
+                    </div>
+                    <div class="form-group">
+                        <label>Duración (minutos) *</label>
+                        <input type="number" name="duracion_min" min="10" step="5" value="60"
+                               required class="form-control">
+                    </div>
+                </div>
+                <div class="form-btn-actions">
+                    <button type="submit" class="btn btn-success">
+                        Registrar Servicio
+                    </button>
+                    <a href="{{ url_for('admin_citas.servicios') }}" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

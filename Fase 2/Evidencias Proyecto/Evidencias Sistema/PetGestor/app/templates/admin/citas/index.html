@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Agenda de Citas{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_citas.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+    <div>
+        <h1 class="admin-page-title">Agenda de <span>Citas</span></h1>
+        <p class="admin-page-subtitle">
+            Gestiona y filtra todas las citas del establecimiento
+        </p>
+    </div>
+    <a href="{{ url_for('admin_citas.servicios') }}" class="btn btn-primary">
+        Catálogo de Servicios
+    </a>
+</div>
+
+<form method="GET" class="filter-card">
+    <div>
+        <label class="filter-label">Estado</label>
+        <select name="estado">
+            <option value="todas"     {% if estado_filtro=='todas' %}selected{% endif %}>Todos los estados</option>
+            <option value="pendiente" {% if estado_filtro=='pendiente' %}selected{% endif %}>Pendientes</option>
+            <option value="confirmada"{% if estado_filtro=='confirmada' %}selected{% endif %}>Confirmadas</option>
+            <option value="en_proceso"{% if estado_filtro=='en_proceso' %}selected{% endif %}>En proceso</option>
+            <option value="finalizada"{% if estado_filtro=='finalizada' %}selected{% endif %}>Finalizadas</option>
+            <option value="cancelada" {% if estado_filtro=='cancelada' %}selected{% endif %}>Canceladas</option>
+        </select>
+    </div>
+    <div>
+        <label class="filter-label">Fecha</label>
+        <input type="date" name="fecha" value="{{ fecha_filtro }}">
+    </div>
+    <button type="submit" class="btn btn-primary btn-align-end">
+        Filtrar
+    </button>
+    {% if fecha_filtro or estado_filtro != 'todas' %}
+    <a href="{{ url_for('admin_citas.index') }}" class="btn btn-ghost btn-align-end">
+        Limpiar
+    </a>
+    {% endif %}
+</form>
+
+<div class="citas-table-wrap">
+    <table class="citas-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Mascota</th>
+                <th>Servicio</th>
+                <th>Fecha y Hora</th>
+                <th>Canal</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cita in citas %}
+            <tr>
+                <td><span class="cita-id">#{{ cita.id }}</span></td>
+                <td>
+                    <div class="cliente-info">
+                        <strong>{{ cita.cliente.nombre }}</strong>
+                    </div>
+                </td>
+                <td>
+                    <div class="mascota-info">
+                        <span class="nombre">{{ cita.mascota.nombre }}</span>
+                        <span class="especie">{{ cita.mascota.especie }}</span>
+                    </div>
+                </td>
+                <td class="servicio-nombre">{{ cita.servicio.nombre }}</td>
+                <td>
+                    <div class="fecha-hora">
+                        <div class="fecha">{{ cita.fecha_hora_inicio.strftime('%d/%m/%Y') }}</div>
+                        <div class="hora">{{ cita.fecha_hora_inicio.strftime('%H:%M') }} hrs</div>
+                    </div>
+                </td>
+                <td>
+                    {% if cita.canal_notificacion == 'telegram' %}
+                        <span class="canal-chip canal-chip--tg"
+                              title="{{ 'Vinculado' if cita.telegram_chat_id else 'Sin vincular' }}">
+                            TG{% if not cita.telegram_chat_id %} (Pendiente){% endif %}
+                        </span>
+                    {% else %}
+                        <span class="canal-chip canal-chip--wa">WA</span>
+                    {% endif %}
+                </td>
+                <td><span class="badge badge-{{ cita.estado }}">{{ cita.estado }}</span></td>
+                <td>
+                    <a href="{{ url_for('admin_citas.detalle', cita_id=cita.id) }}"
+                       class="btn btn-primary btn-sm">Ver detalle</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">
+                    <div class="empty-citas">
+                        <p>No hay citas registradas para estos filtros.</p>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

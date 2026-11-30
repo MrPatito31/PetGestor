@@ -1,0 +1,264 @@
+/* ================================================================
+   reporte.css — Estilos para el Reporte Financiero de PetGestor
+   ================================================================ */
+
+.reporte-page {
+  gap: 1.25rem;
+}
+
+/* ── Encabezado de impresión ────────────────────────────────────── */
+.only-print {
+  display: none;
+}
+
+/* ── Filtro de Período ──────────────────────────────────────────── */
+.reporte-filter-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.reporte-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  align-self: flex-end;
+}
+
+.quick-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+.quick-btn:hover {
+  background: var(--border-light);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ── Grid de KPIs Principales ───────────────────────────────────── */
+.reporte-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.reporte-kpi {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.reporte-kpi:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.reporte-kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.reporte-kpi.ingresos::before { background: linear-gradient(90deg, var(--success), #34d399); }
+.reporte-kpi.egresos::before  { background: linear-gradient(90deg, var(--danger), #f87171); }
+.reporte-kpi.neto.pos::before { background: linear-gradient(90deg, var(--success), #34d399); }
+.reporte-kpi.neto.neg::before { background: linear-gradient(90deg, var(--danger), #f87171); }
+.reporte-kpi.margen::before   { background: linear-gradient(90deg, var(--primary), var(--primary-mid)); }
+
+.reporte-kpi .kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.reporte-kpi .kpi-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.reporte-kpi .kpi-value.green { color: var(--success); }
+.reporte-kpi .kpi-value.red   { color: var(--danger); }
+
+.reporte-kpi .kpi-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── Desglose por Método de Pago ────────────────────────────────── */
+.metodos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.metodo-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metodo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metodo-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.metodo-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.metodo-monto {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--success);
+  letter-spacing: -0.02em;
+}
+
+.metodo-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.2rem;
+}
+
+.metodo-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.metodo-pct {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.reporte-empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ── Totales al pie de tabla ────────────────────────────────────── */
+.tfoot-totals td {
+  padding: 0.85rem 1.1rem;
+  border-top: 2px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+
+/* ── Modo Oscuro ────────────────────────────────────────────────── */
+html.dark .metodo-card {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+html.dark .metodo-bar {
+  background: var(--border);
+}
+
+html.dark .metodo-bar-fill {
+  background: var(--primary-mid);
+}
+
+html.dark .quick-btn {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+html.dark .quick-btn:hover {
+  background: var(--border);
+  color: var(--text);
+  border-color: var(--primary);
+}
+
+html.dark .tfoot-totals td {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+/* ── Reglas de Impresión / Guardar PDF ──────────────────────────── */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print,
+  .navbar,
+  nav,
+  .dark-toggle,
+  .nav-hamburger,
+  .btn {
+    display: none !important;
+  }
+  .only-print {
+    display: block !important;
+    margin-bottom: 1.5rem;
+  }
+  .reporte-print-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: #1e3a5f;
+  }
+  .reporte-print-header p {
+    font-size: 0.85rem;
+    color: #555555;
+    margin-top: 0.25rem;
+  }
+  .fin-page {
+    padding: 0 !important;
+    gap: 1rem !important;
+  }
+  .fin-card, .reporte-kpi, .metodo-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+  .htable th {
+    background: #f3f4f6 !important;
+    color: #374151 !important;
+  }
+}

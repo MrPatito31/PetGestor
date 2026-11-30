@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+{% block title %}Finanzas{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/finanzas.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="fin-page">
+
+  {# ══ Cabecera ══ #}
+  <div class="fin-header">
+    <div class="fin-header-left">
+      <h1 class="fin-page-title">Control de <span>Finanzas</span></h1>
+      <span class="fin-header-date">{{ balance.fecha.strftime('%A %d de %B de %Y') | capitalize }}</span>
+    </div>
+    <div class="fin-header-actions">
+      <button type="button" class="btn btn-success" data-modal-open="modal-ingreso">
+        + Ingreso
+      </button>
+      <button type="button" class="btn btn-danger" data-modal-open="modal-egreso">
+        - Egreso
+      </button>
+      <a href="{{ url_for('admin_finanzas.reporte') }}" class="btn btn-ghost">
+        Reporte
+      </a>
+    </div>
+  </div>
+
+  {# ══ Banda: ganancia del usuario ══ #}
+  <div class="user-earnings-banner">
+    <div class="ueb-left">
+      <div class="ueb-info">
+        <div class="ueb-name-row">
+          <span class="ueb-name">{{ current_user.nombre }}</span>
+          <span class="ueb-role-badge">Personal</span>
+        </div>
+        <div class="ueb-comision-row">
+          <span class="ueb-label">Comisión estimada:</span>
+          <span class="ueb-pct-badge" id="pct-display">{{ (ganancia_usuario.pct_comision | int) if ganancia_usuario else 40 }}%</span>
+          <button type="button" class="ueb-edit-btn" id="btn-edit-pct">Editar %</button>
+          <form id="form-pct" class="ueb-pct-form" action="{{ url_for('admin_finanzas.index') }}" method="GET">
+            <input type="number" id="input-pct" name="comision_pct" min="1" max="100" value="{{ (ganancia_usuario.pct_comision | int) if ganancia_usuario else 40 }}" class="ueb-pct-input">
+            {% if desde_str %}<input type="hidden" name="desde" value="{{ desde_str }}">{% endif %}
+            {% if hasta_str %}<input type="hidden" name="hasta" value="{{ hasta_str }}">{% endif %}
+            {% if tipo_filtro %}<input type="hidden" name="tipo" value="{{ tipo_filtro }}">{% endif %}
+            <button type="submit" class="btn btn-primary btn-sm ueb-btn-save">Guardar</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-pct">Cancelar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="ueb-cards">
+      <div class="ueb-card">
+        <span class="ueb-card-label">Ganancia hoy</span>
+        <span class="ueb-card-value">${{ "%.0f"|format(ganancia_usuario.ganancia_hoy if ganancia_usuario else 0) }}</span>
+        <span class="ueb-card-sub">de ${{ "%.0f"|format(ganancia_usuario.ingresos_hoy_usuario if ganancia_usuario else 0) }} facturados</span>
+      </div>
+      <div class="ueb-sep"></div>
+      <div class="ueb-card">
+        <span class="ueb-card-label">Mes actual</span>
+        <span class="ueb-card-value ueb-card-value--big">${{ "%.0f"|format(ganancia_usuario.ganancia_mes if ganancia_usuario else 0) }}</span>
+        <span class="ueb-card-sub">de ${{ "%.0f"|format(ganancia_usuario.ingresos_mes_usuario if ganancia_usuario else 0) }} facturados</span>
+      </div>
+    </div>
+  </div>
+
+  {# ══ KPI strip ══ #}
+  <div class="kpi-strip">
+
+    {# Hoy #}
+    <div class="kpi-card kpi-green">
+      <div class="kpi-top">
+        <span class="kpi-label">Ingresos hoy</span>
+      </div>
+      <div class="kpi-value green">${{ "%.0f"|format(balance.total_ingresos) }}</div>
+      <div class="kpi-foot">
+        Neto:
+        <strong class="{{ 'monto-ing' if balance.es_positivo else 'monto-egr' }}">
+          {{ '+' if balance.es_positivo else '' }}${{ "%.0f"|format(balance.ganancia) }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="kpi-card kpi-red">
+      <div class="kpi-top">
+        <span class="kpi-label">Egresos hoy</span>
+      </div>
+      <div class="kpi-value red">${{ "%.0f"|format(balance.total_egresos) }}</div>
+      <div class="kpi-foot">{{ balance.fecha.strftime('%d/%m/%Y') }}</div>
+    </div>
+
+    <div class="kpi-divider"></div>
+
+    {# Mes #}
+    <div class="kpi-card kpi-green">
+      <div class="kpi-top">
+        <span class="kpi-label">Ingresos {{ kpis.mes_actual }}</span>
+      </div>
+      <div class="kpi-value green">${{ "%.0f"|format(kpis.ingresos) }}</div>
+      <div class="kpi-foot">
+        {% if kpis.delta_ingresos is not none %}
+          <span class="kpi-delta {{ 'up' if kpis.delta_ingresos >= 0 else 'down' }}">
+            {{ '▲' if kpis.delta_ingresos >= 0 else '▼' }} {{ kpis.delta_ingresos|abs }}%
+          </span>
+          vs {{ kpis.mes_anterior }}
+        {% else %}Sin datos anteriores{% endif %}
+      </div>
+    </div>
+
+    <div class="kpi-card kpi-red">
+      <div class="kpi-top">
+        <span class="kpi-label">Egresos {{ kpis.mes_actual }}</span>
+      </div>
+      <div class="kpi-value red">${{ "%.0f"|format(kpis.egresos) }}</div>
+      <div class="kpi-foot">
+        {% if kpis.delta_egresos is not none %}
+          <span class="kpi-delta {{ 'down' if kpis.delta_egresos >= 0 else 'up' }}">
+            {{ '▲' if kpis.delta_egresos >= 0 else '▼' }} {{ kpis.delta_egresos|abs }}%
+          </span>
+          vs {{ kpis.mes_anterior }}
+        {% else %}Sin datos anteriores{% endif %}
+      </div>
+    </div>
+
+    <div class="kpi-card kpi-blue">
+      <div class="kpi-top">
+        <span class="kpi-label">Neto {{ kpis.mes_actual }}</span>
+      </div>
+      <div class="kpi-value {{ 'green' if kpis.neto >= 0 else 'red' }}">${{ "%.0f"|format(kpis.neto) }}</div>
+      <div class="kpi-foot">
+        {% if kpis.delta_neto is not none %}
+          <span class="kpi-delta {{ 'up' if kpis.delta_neto >= 0 else 'down' }}">
+            {{ '▲' if kpis.delta_neto >= 0 else '▼' }} {{ kpis.delta_neto|abs }}%
+          </span>
+          vs {{ kpis.mes_anterior }}
+        {% else %}Sin datos anteriores{% endif %}
+      </div>
+    </div>
+
+  </div>{# /kpi-strip #}
+
+
+  {# ══ Área central: gráfico (izq) + panel lateral (der) ══ #}
+  <div class="fin-main">
+
+    {# Gráfico mensual #}
+    <div class="fin-card fin-card-chart">
+      <div class="fin-card-header">
+        <span class="fin-card-title">Evolución mensual</span>
+        <div class="chart-tabs" role="tablist">
+          <button class="chart-tab active" data-chart-mode="bar" role="tab">Barras</button>
+          <button class="chart-tab" data-chart-mode="line" role="tab">Línea</button>
+        </div>
+        <span class="fin-pill">{{ kpis.mes_actual }}</span>
+      </div>
+      <canvas id="chartFinanzas"></canvas>
+    </div>
+
+    {# Panel lateral: flujo del mes + movimientos de hoy #}
+    <div class="fin-side">
+
+      {# Resumen de flujo #}
+      <div class="fin-card fin-side-flujo">
+        <div class="fin-card-header">
+          <span class="fin-card-title">Flujo del mes</span>
+        </div>
+        <div class="flujo-bar-wrap">
+          {% set pct_ing = [(kpis.ingresos / (kpis.ingresos + kpis.egresos) * 100) | round(0) | int, 100] | min if (kpis.ingresos + kpis.egresos) > 0 else 50 %}
+          <div class="flujo-label">
+            <span class="monto-ing">Ingresos</span>
+            <span class="monto-egr">Egresos</span>
+          </div>
+          <div class="flujo-bar">
+            <div class="flujo-bar-fill" data-pct="{{ pct_ing }}"></div>
+          </div>
+          <div class="flujo-label">
+            <span class="monto-ing">${{ "%.0f"|format(kpis.ingresos) }}</span>
+            <span class="monto-egr">${{ "%.0f"|format(kpis.egresos) }}</span>
+          </div>
+        </div>
+        <div class="flujo-neto">
+          <span>Neto acumulado:</span>
+          <strong class="{{ 'monto-ing' if kpis.neto >= 0 else 'monto-egr' }}">
+            {{ '+' if kpis.neto >= 0 else '' }}${{ "%.0f"|format(kpis.neto) }}
+          </strong>
+        </div>
+      </div>
+
+      {# Movimientos de hoy #}
+      <div class="fin-card fin-card-hoy">
+        <div class="fin-card-header">
+          <span class="fin-card-title">Movimientos hoy</span>
+          <span class="fin-pill">{{ balance.fecha.strftime('%d/%m') }}</span>
+        </div>
+
+        {% set all_today = historial.movimientos | selectattr("fecha", "equalto", balance.fecha) | list %}
+        {% if all_today %}
+          <ul class="hoy-list">
+            {% for m in all_today[:10] %}
+            <li class="hoy-item">
+              <span class="hoy-tipo-dot {{ 'dot-ing' if m.tipo == 'ingreso' else 'dot-egr' }}"></span>
+              <div class="hoy-body">
+                <span class="hoy-desc" title="{{ m.descripcion }}">{{ m.descripcion }}</span>
+                {% if m.metodo_pago %}
+                  <span class="hoy-meta">{{ m.metodo_pago | capitalize }}</span>
+                {% endif %}
+              </div>
+              <span class="hoy-monto {{ 'monto-ing' if m.tipo == 'ingreso' else 'monto-egr' }}">
+                {{ '+' if m.tipo == 'ingreso' else '−' }}${{ "%.0f"|format(m.monto) }}
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% if all_today|length > 10 %}
+          <p class="hoy-more">+{{ all_today|length - 10 }} más hoy</p>
+          {% endif %}
+        {% else %}
+          <div class="hoy-empty">
+            <p>Sin movimientos hoy</p>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>{# /fin-side #}
+
+  </div>{# /fin-main #}
+
+
+  {# ══ Historial ══ #}
+  <div class="fin-card fin-card-historial">
+
+    <div class="fin-card-header fin-card-header-bar">
+      <span class="fin-card-title">Historial de movimientos</span>
+      <form method="GET" action="{{ url_for('admin_finanzas.index') }}" class="filter-form">
+        {% if comision_pct_actual is defined and comision_pct_actual %}<input type="hidden" name="comision_pct" value="{{ comision_pct_actual | int }}">{% endif %}
+        <div class="filter-group">
+          <label>Desde</label>
+          <input type="date" name="desde" value="{{ desde_str }}" class="f-input">
+        </div>
+        <div class="filter-group">
+          <label>Hasta</label>
+          <input type="date" name="hasta" value="{{ hasta_str }}" class="f-input">
+        </div>
+        <div class="filter-group">
+          <label>Tipo</label>
+          <select name="tipo" class="f-input">
+            <option value=""        {{ 'selected' if not tipo_filtro }}>Todos</option>
+            <option value="ingreso" {{ 'selected' if tipo_filtro == 'ingreso' }}>Ingresos</option>
+            <option value="egreso"  {{ 'selected' if tipo_filtro == 'egreso'  }}>Egresos</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+        {% if desde_str or hasta_str or tipo_filtro %}
+        <a href="{{ url_for('admin_finanzas.index') }}{% if comision_pct_actual %}?comision_pct={{ comision_pct_actual | int }}{% endif %}" class="btn btn-ghost btn-sm">Limpiar</a>
+        {% endif %}
+        <span class="filter-count">{{ historial.total }} mov.</span>
+      </form>
+    </div>
+
+    <div class="htable-wrap">
+      <table class="htable">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Método / Comprobante</th>
+            <th class="col-r">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in historial.movimientos %}
+          <tr class="row-{{ m.tipo }}">
+            <td class="col-fecha">{{ m.fecha.strftime('%d/%m/%Y') }}</td>
+            <td>
+              {% if m.tipo == 'ingreso' %}
+                <span class="badge-tipo ing">+ Ingreso</span>
+              {% else %}
+                <span class="badge-tipo egr">− Egreso</span>
+              {% endif %}
+            </td>
+            <td class="col-desc">{{ m.descripcion }}</td>
+            <td>
+              {% if m.metodo_pago %}
+                <span class="badge-met">{{ m.metodo_pago | capitalize }}</span>
+              {% elif m.comprobante %}
+                <span class="badge-met">{{ m.comprobante }}</span>
+              {% else %}
+                <span class="col-nd">—</span>
+              {% endif %}
+            </td>
+            <td class="col-r">
+              <span class="{{ 'monto-ing' if m.tipo == 'ingreso' else 'monto-egr' }}">
+                {{ '+' if m.tipo == 'ingreso' else '−' }}${{ "%.0f"|format(m.monto) }}
+              </span>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5">
+              <div class="htable-empty">No hay movimientos para mostrar.</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {# Paginación #}
+    {% if historial.total_pages > 1 %}
+    <div class="pager">
+      {% set cur = historial.page %}
+      {% set tot = historial.total_pages %}
+      {% set com_param = ('&comision_pct=' ~ (comision_pct_actual | int)) if (comision_pct_actual is defined and comision_pct_actual) else '' %}
+      <a href="?page={{ cur-1 }}&desde={{ desde_str }}&hasta={{ hasta_str }}&tipo={{ tipo_filtro }}{{ com_param }}"
+         class="pager-btn {{ 'off' if cur == 1 }}">‹</a>
+      {% for p in range(1, tot+1) %}
+        {% if p == cur %}
+          <span class="pager-btn on">{{ p }}</span>
+        {% elif p == 1 or p == tot or (p >= cur-2 and p <= cur+2) %}
+          <a href="?page={{ p }}&desde={{ desde_str }}&hasta={{ hasta_str }}&tipo={{ tipo_filtro }}{{ com_param }}"
+             class="pager-btn">{{ p }}</a>
+        {% elif p == cur-3 or p == cur+3 %}
+          <span class="pager-btn off">…</span>
+        {% endif %}
+      {% endfor %}
+      <a href="?page={{ cur+1 }}&desde={{ desde_str }}&hasta={{ hasta_str }}&tipo={{ tipo_filtro }}{{ com_param }}"
+         class="pager-btn {{ 'off' if cur == tot }}">›</a>
+    </div>
+    {% endif %}
+
+  </div>{# /fin-card-historial #}
+
+</div>{# /fin-page #}
+
+
+{# ══ Modales ══ #}
+
+<div id="modal-ingreso" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <span class="modal-ttl green">Registrar Ingreso</span>
+      <button class="modal-x" data-modal-close="modal-ingreso">&times;</button>
+    </div>
+    <form method="POST" action="{{ url_for('admin_finanzas.registrar_ingreso') }}" class="mform">
+      <div class="mform-row">
+        <div class="mform-field">
+          <label>Monto ($) *</label>
+          <input id="ing-monto" type="number" name="monto" step="1" min="1" required placeholder="0">
+        </div>
+        <div class="mform-field">
+          <label>Fecha</label>
+          <input id="ing-fecha" type="date" name="fecha">
+        </div>
+      </div>
+      <div class="mform-field">
+        <label>Descripción</label>
+        <input type="text" name="descripcion" placeholder="Ej. Pago servicio peluquería...">
+      </div>
+      <div class="mform-field">
+        <label>Método de pago</label>
+        <div class="metodo-grid">
+          <label class="metodo-opt">
+            <input type="radio" name="metodo_pago" value="efectivo" checked>
+            <span>Efectivo</span>
+          </label>
+          <label class="metodo-opt">
+            <input type="radio" name="metodo_pago" value="transferencia">
+            <span>Transferencia</span>
+          </label>
+          <label class="metodo-opt">
+            <input type="radio" name="metodo_pago" value="debito">
+            <span>Débito</span>
+          </label>
+          <label class="metodo-opt">
+            <input type="radio" name="metodo_pago" value="credito">
+            <span>Crédito</span>
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success btn-full">Registrar Ingreso</button>
+    </form>
+  </div>
+</div>
+
+<div id="modal-egreso" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <span class="modal-ttl red">Registrar Egreso</span>
+      <button class="modal-x" data-modal-close="modal-egreso">&times;</button>
+    </div>
+    <form method="POST" action="{{ url_for('admin_finanzas.registrar_egreso') }}" class="mform">
+      <div class="mform-row">
+        <div class="mform-field">
+          <label>Monto ($) *</label>
+          <input id="egr-monto" type="number" name="monto" step="1" min="1" required placeholder="0">
+        </div>
+        <div class="mform-field">
+          <label>Fecha</label>
+          <input id="egr-fecha" type="date" name="fecha">
+        </div>
+      </div>
+      <div class="mform-field">
+        <label>Descripción *</label>
+        <input type="text" name="descripcion" required placeholder="Ej. Compra insumos de aseo...">
+      </div>
+      <div class="mform-field">
+        <label>N° Comprobante</label>
+        <input type="text" name="comprobante" placeholder="Boleta / Factura...">
+      </div>
+      <button type="submit" class="btn btn-danger btn-full">Registrar Egreso</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script id="dias-data" type="application/json">{{ balance_mes.dias | tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/finanzas.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Canal de Consultas{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat_page.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Canal de <span>Consultas</span></h1>
+        <p>Escríbenos y te responderemos a la brevedad</p>
+    </div>
+</div>
+
+<div class="chat-page-wrap">
+    <div class="chat-widget">
+        <div class="chat-widget-header">
+            <div class="chat-avatar">PG</div>
+            <div class="chat-header-info">
+                <div class="title">Chat en vivo — PetGestor</div>
+                <div class="subtitle">
+                    <span class="online-dot"></span>
+                    Tiempo de respuesta: menos de 24 hrs
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-body">
+            <div id="chat-box"></div>
+        </div>
+
+        <div class="chat-footer">
+            <div id="inicio-form">
+                <input type="text" id="nombre-input" class="form-control"
+                       placeholder="Tu nombre completo...">
+                <button type="button" id="btn-iniciar-chat" class="btn btn-primary chat-inicio-btn">
+                    Iniciar consulta
+                </button>
+            </div>
+
+            <div id="mensaje-form" class="chat-hidden">
+                <div class="chat-msg-row">
+                    <input type="text" id="mensaje-input" class="form-control chat-msg-input"
+                           placeholder="Escribe tu consulta aquí...">
+                    <button type="button" id="btn-enviar-mensaje" class="btn btn-primary chat-btn-submit">
+                        Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-cards">
+        <div class="info-mini-card">
+            <div class="mini-title">Horario de atención</div>
+            <div class="mini-body">
+                Lunes a Sábado<br>
+                9:00 – 18:00 hrs
+            </div>
+        </div>
+        <div class="info-mini-card">
+            <div class="mini-title">¿Prefieres agendar?</div>
+            <div class="mini-body">
+                <a href="{{ url_for('cliente.agendar') }}">Reserva tu hora aquí →</a>
+                <br>Rápido y sin complicaciones
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat_cliente.js') }}"></script>
+{% endblock %}

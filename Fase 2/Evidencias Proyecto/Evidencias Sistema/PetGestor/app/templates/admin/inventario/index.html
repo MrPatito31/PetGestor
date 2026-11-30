@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Inventario{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_inventario.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="inv-header">
+    <div>
+        <h1 class="inv-title">Inventario de <span>Insumos</span></h1>
+        <p class="inv-subtitle">
+            Control de stock y alertas de productos
+        </p>
+    </div>
+    <div class="inv-header-actions">
+        <a href="{{ url_for('admin_inventario.alertas') }}" class="btn btn-warning btn-sm">
+            Ver Alertas
+        </a>
+        <a href="{{ url_for('admin_inventario.nuevo_producto') }}" class="btn btn-success">
+            + Nuevo Producto
+        </a>
+    </div>
+</div>
+
+{% if alertas %}
+<div class="inv-alert">
+    <div>
+        <strong>{{ alertas|length }} producto(s) en nivel crítico de inventario:</strong>
+        <div class="prod-list">
+            {% for p in alertas %}
+                <strong>{{ p.nombre }}</strong> ({{ p.stock_actual }} {{ p.unidad }}){% if not loop.last %} · {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="inv-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock Actual</th>
+                <th>Stock Mínimo</th>
+                <th>Unidad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in productos %}
+            <tr class="{{ 'critico' if p.en_stock_critico else '' }}">
+                <td>
+                    <div class="prod-nombre">{{ p.nombre }}</div>
+                </td>
+                <td>
+                    <span class="table-muted-text">{{ p.categoria or '—' }}</span>
+                </td>
+                <td>
+                    <div class="stock-value {{ 'critico' if p.en_stock_critico else 'ok' }}">
+                        {{ p.stock_actual }}
+                    </div>
+                </td>
+                <td class="table-stock-min">{{ p.stock_minimo }}</td>
+                <td class="table-unit">{{ p.unidad }}</td>
+                <td>
+                    {% if p.en_stock_critico %}
+                        <span class="badge badge-stock-critico">Crítico</span>
+                    {% else %}
+                        <span class="badge badge-stock-normal">Normal</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="action-forms">
+                        <form method="POST" action="{{ url_for('admin_inventario.registrar_entrada', producto_id=p.id) }}"
+                              class="inline-form">
+                            <input type="number" name="cantidad" min="1" value="1" class="qty-input">
+                            <input type="text" name="motivo" placeholder="Motivo" class="motivo-input">
+                            <button type="submit" class="btn btn-success btn-sm">+ Entrada</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin_inventario.registrar_salida', producto_id=p.id) }}"
+                              class="inline-form">
+                            <input type="number" name="cantidad" min="1" value="1" class="qty-input">
+                            <button type="submit" class="btn btn-warning btn-sm">- Salida</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">
+                    <div class="empty-inv">
+                        <p>No hay productos registrados en el inventario.</p>
+                        <a href="{{ url_for('admin_inventario.nuevo_producto') }}" class="btn btn-success mt-3">+ Agregar primer producto</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

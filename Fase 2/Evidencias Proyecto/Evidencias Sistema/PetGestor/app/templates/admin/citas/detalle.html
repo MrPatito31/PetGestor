@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+{% block title %}Cita #{{ cita.id }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_citas_detalle.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="detalle-header">
+    <div class="detalle-title">
+        Detalle de Cita
+        <span class="detalle-id">#{{ cita.id }}</span>
+        <span class="badge badge-{{ cita.estado }}">{{ cita.estado }}</span>
+        {% if cita.canal_notificacion == 'telegram' %}
+        <span class="canal-badge canal-tg">Telegram</span>
+        {% else %}
+        <span class="canal-badge canal-wa">WhatsApp</span>
+        {% endif %}
+    </div>
+    <a href="{{ url_for('admin_citas.index') }}" class="btn btn-ghost">
+        Volver a la agenda
+    </a>
+</div>
+
+<div class="detalle-grid">
+    <!-- Cliente -->
+    <div class="info-card">
+        <div class="info-card-header">Cliente</div>
+        <div class="info-card-body">
+            <div class="info-row">
+                <span class="label">Nombre</span>
+                <span class="value">{{ cita.cliente.nombre }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">RUT</span>
+                <span class="value">{{ cita.cliente.rut }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Teléfono</span>
+                <span class="value">{{ cita.cliente.telefono }}</span>
+            </div>
+            {% if cita.cliente.email %}
+            <div class="info-row">
+                <span class="label">Email</span>
+                <span class="value">{{ cita.cliente.email }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Mascota -->
+    <div class="info-card">
+        <div class="info-card-header">Mascota</div>
+        <div class="info-card-body">
+            <div class="info-row">
+                <span class="label">Nombre</span>
+                <span class="value">{{ cita.mascota.nombre }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Especie</span>
+                <span class="value">{{ cita.mascota.especie }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Raza</span>
+                <span class="value">{{ cita.mascota.raza or '—' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servicio -->
+    <div class="info-card">
+        <div class="info-card-header">Servicio</div>
+        <div class="info-card-body">
+            <div class="info-row">
+                <span class="label">Servicio</span>
+                <span class="value val-strong">{{ cita.servicio.nombre }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Inicio</span>
+                <span class="value">{{ cita.fecha_hora_inicio.strftime('%d/%m/%Y %H:%M') }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Fin aprox.</span>
+                <span class="value">{{ cita.fecha_hora_fin.strftime('%H:%M') }} hrs</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Valor</span>
+                <span class="value val-price">
+                    ${{ "%.0f"|format(cita.precio_final) }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Panel de Notificaciones ── -->
+    {% if cita.canal_notificacion == 'telegram' %}
+    <div class="info-card info-card--tg">
+        <div class="info-card-header header-telegram">Notificaciones — Telegram</div>
+        <div class="info-card-body">
+
+            <!-- Estado de vinculación -->
+            <div class="info-row info-row-spaced">
+                <span class="label">Vinculación</span>
+                <div>
+                    <span id="tg-vinculado-badge"
+                        class="whatsapp-status {{ 'sent' if cita.telegram_chat_id else 'pending' }}"
+                        {% if cita.canal_notificacion == 'telegram' and not cita.telegram_chat_id %}data-estado-url="{{ url_for('telegram.estado', cita_id=cita.id) }}"{% endif %}>
+                        {{ 'Vinculado' if cita.telegram_chat_id else 'Sin vincular' }}
+                    </span>
+                    {% if cita.telegram_chat_id %}
+                    <small class="tg-chat-id-badge">(ID: {{ cita.telegram_chat_id }})</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Estado de notificación -->
+            <div class="info-row info-row-spaced">
+                <span class="label">Notificación</span>
+                <span class="whatsapp-status {{ 'sent' if cita.telegram_enviado else 'pending' }}">
+                    {{ 'Enviada' if cita.telegram_enviado else 'Pendiente' }}
+                </span>
+            </div>
+
+            <!-- Aviso si no está vinculado -->
+            {% if not cita.telegram_chat_id %}
+            <div id="tg-aviso" class="tg-aviso-box">
+                <div>
+                    <div class="tg-aviso-title">El cliente aún no ha vinculado Telegram</div>
+                    <div class="tg-aviso-desc">
+                        Comparte el enlace del bot con el cliente para que presione «Iniciar», o ingresa su Chat ID manualmente.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Enlace del bot para compartir y QR -->
+            {% if link_telegram %}
+            <div class="tg-link-box" id="tg-link-box">
+                <div class="tg-link-label">Enlace directo al bot para el cliente</div>
+                <div class="tg-link-row">
+                    <input type="text" id="tg-link-input" class="tg-link-input" value="{{ link_telegram }}" readonly>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-copiar-link">
+                        Copiar
+                    </button>
+                </div>
+                <div id="tg-copy-ok" class="tg-copy-ok">
+                    ¡Enlace copiado al portapapeles!
+                </div>
+
+                <!-- Desplegable para ver QR en pantalla -->
+                <div class="tg-qr-details-wrap">
+                    <details class="tg-details">
+                        <summary class="tg-details-summary">
+                            📱 Mostrar Código QR en pantalla
+                        </summary>
+                        <div class="tg-qr-popup-card">
+                            <img src="{{ url_for('telegram.qr', cita_id=cita.id) }}" alt="QR Telegram" class="tg-qr-popup-img">
+                            <span class="tg-qr-popup-sub">El cliente puede escanearlo</span>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Ingreso manual de Chat ID -->
+            <details class="tg-details">
+                <summary class="tg-details-summary">
+                    ⚙️ {{ 'Cambiar Chat ID manualmente' if cita.telegram_chat_id else 'Ingresar Chat ID manualmente' }}
+                </summary>
+                <form method="POST" action="{{ url_for('telegram.vincular_manual', cita_id=cita.id) }}" class="tg-manual-form">
+                    <input type="text" name="chat_id" class="tg-link-input tg-manual-input" placeholder="Ej: 987654321" value="{{ cita.telegram_chat_id or '' }}" required>
+                    <button type="submit" class="btn btn-sm btn-primary">Guardar</button>
+                </form>
+            </details>
+
+            <!-- Acciones -->
+            <div class="btn-group-wrap btn-group-wrap--spaced">
+                <form method="POST" action="{{ url_for('admin_citas.reenviar_whatsapp', cita_id=cita.id) }}"
+                    class="inline-form">
+                    <button type="submit" class="btn btn-outline btn-sm">
+                        Reenviar confirmación
+                    </button>
+                </form>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-comprobar-tg">
+                    🔄 Comprobar
+                </button>
+                {% if link_telegram %}
+                <a href="{{ link_telegram }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-telegram">
+                    Abrir Bot
+                </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+    {% else %}
+    <!-- Panel WhatsApp -->
+    <div class="info-card">
+        <div class="info-card-header header-whatsapp">Notificaciones — WhatsApp</div>
+        <div class="info-card-body">
+            <div class="info-row info-row-spaced">
+                <span class="label">Estado</span>
+                <span class="whatsapp-status {{ 'sent' if cita.whatsapp_enviado else 'pending' }}">
+                    {{ 'Enviada' if cita.whatsapp_enviado else 'Pendiente' }}
+                </span>
+            </div>
+            <div class="btn-group-wrap">
+                <form method="POST" action="{{ url_for('admin_citas.reenviar_whatsapp', cita_id=cita.id) }}"
+                    class="inline-form">
+                    <button type="submit" class="btn btn-outline btn-sm">
+                        Reenviar WhatsApp
+                    </button>
+                </form>
+                {% if link_whatsapp %}
+                <a href="{{ link_whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-whatsapp">
+                    Abrir WhatsApp
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if cita.notas_cliente %}
+<div class="notas-card">
+    <div>
+        {% set notas_raw = cita.notas_cliente %}
+        {% if '[Detalles del servicio]' in notas_raw %}
+        {% set partes = notas_raw.split('[Detalles del servicio]') %}
+        {% set detalles_srv = partes[1].split('\n')[0].strip() if partes|length > 1 else '' %}
+        {% set resto = partes[1][partes[1].find('\n')+1:].strip() if partes|length > 1 and '\n' in partes[1] else '' %}
+        {% if partes[0].strip() %}
+        {# Había texto antes del bloque de detalles (caso raro) #}
+        <div class="notas-title">Observaciones del cliente</div>
+        <div class="notas-text">{{ partes[0].strip() }}</div>
+        {% endif %}
+        {% if detalles_srv %}
+        <div class="notas-title notas-title--spaced">
+            ✂️ Detalles del servicio solicitado
+        </div>
+        <div class="notas-text notas-detalles">{{ detalles_srv }}</div>
+        {% endif %}
+        {% if resto %}
+        <div class="notas-title notas-title--spaced">Observaciones adicionales</div>
+        <div class="notas-text">{{ resto }}</div>
+        {% endif %}
+        {% else %}
+        <div class="notas-title">Observaciones del cliente</div>
+        <div class="notas-text">{{ notas_raw }}</div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Gestión de estado -->
+<div class="status-section">
+    <div class="info-card-header">Gestión de Estado</div>
+    <div class="status-body">
+        <form method="POST" action="{{ url_for('admin_citas.cambiar_estado', cita_id=cita.id) }}" class="estado-form">
+            <div>
+                <label>Nuevo estado</label>
+                <select name="estado">
+                    <option value="confirmada">Confirmar</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="finalizada">Finalizar</option>
+                    <option value="cancelada">Cancelar</option>
+                </select>
+            </div>
+            <div class="form-flex-2">
+                <label>Observaciones internas (opcional)</label>
+                <input type="text" name="notas_admin" placeholder="Notas para el equipo...">
+            </div>
+            <button type="submit" class="btn btn-primary btn-align-end">
+                Actualizar estado
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ── Reagendar Cita ── -->
+{% if cita.estado not in ('finalizada', 'cancelada') %}
+<div class="status-section reagendar-section">
+    <div class="info-card-header reagendar-header">
+        <span></span> Reagendar Cita
+        <button type="button" class="btn btn-ghost btn-sm reagendar-toggle" id="btn-reagendar-toggle">
+            Modificar fecha / hora
+        </button>
+    </div>
+    <div class="status-body" id="reagendar-panel"
+        data-check-url="{{ url_for('admin_citas.verificar_disponibilidad') }}"
+        data-servicio-id="{{ cita.servicio_id }}"
+        data-cita-id="{{ cita.id }}">
+
+        <!-- Info: fecha actual -->
+        <div class="reagendar-current-info">
+            <span class="label">Fecha actual:</span>
+            <strong>{{ cita.fecha_hora_inicio.strftime('%d/%m/%Y') }}</strong>
+            &nbsp;de
+            <strong>{{ cita.fecha_hora_inicio.strftime('%H:%M') }}</strong>
+            a
+            <strong>{{ cita.fecha_hora_fin.strftime('%H:%M') }}</strong> hrs
+        </div>
+
+        <form method="POST" action="{{ url_for('admin_citas.reagendar', cita_id=cita.id) }}"
+            class="estado-form reagendar-form" id="form-reagendar">
+
+            <div>
+                <label>Nueva fecha y hora <span class="req">*</span></label>
+                <input type="datetime-local" name="nueva_fecha_hora" id="nueva_fecha_hora" required
+                    value="{{ cita.fecha_hora_inicio.strftime('%Y-%m-%dT%H:%M') }}">
+            </div>
+
+            <div class="form-flex-2">
+                <label>Motivo del cambio (opcional, se guarda en notas internas)</label>
+                <input type="text" name="motivo_reagenda" placeholder="Ej: El cliente solicitó cambio de horario...">
+            </div>
+
+            <!-- Badge de disponibilidad -->
+            <div class="disponibilidad-wrap" id="disp-wrap">
+                <span id="disp-badge" class="disp-badge disp-idle">—</span>
+            </div>
+
+            <button type="submit" class="btn btn-warning btn-align-end" id="btn-submit-reagendar" disabled>
+                Guardar y Notificar
+                {% if cita.canal_notificacion == 'telegram' %}
+                vía Telegram
+                {% else %}
+                vía WhatsApp
+                {% endif %}
+            </button>
+        </form>
+
+        <p class="reagendar-hint">
+            Al guardar se verificará disponibilidad y se enviará una notificación automática al cliente
+            por <strong>{{ 'Telegram' if cita.canal_notificacion == 'telegram' else 'WhatsApp' }}</strong>.
+        </p>
+    </div>
+</div>
+{% endif %}
+
+<div class="action-bar">
+    <a href="{{ url_for('admin_citas.index') }}" class="btn btn-ghost">
+        ← Volver a la agenda
+    </a>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_citas_detalle.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Nueva Respuesta Automática{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Nueva Respuesta <span>Automática</span></h1>
+        <p>Añade una regla para el bot de atención</p>
+    </div>
+    <a href="{{ url_for('admin_chat.faqs') }}" class="btn btn-ghost">← Volver a FAQ</a>
+</div>
+
+<div class="faq-form-container">
+    <div class="card">
+        <div class="card-header">Regla de respuesta automática</div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Pregunta / Título descriptivo *</label>
+                    <input type="text" name="pregunta" required class="form-control"
+                           placeholder="¿Cuáles son las tarifas del servicio de baño?">
+                </div>
+
+                <div class="form-group">
+                    <label>Palabras clave (separadas por coma) *</label>
+                    <span class="faq-hint">El sistema detectará estas palabras en las consultas de los clientes.</span>
+                    <input type="text" name="keywords" required class="form-control"
+                           placeholder="precio, costo, cuanto, valor, tarifa">
+                </div>
+
+                <div class="form-group">
+                    <label>Respuesta automática *</label>
+                    <textarea name="respuesta" rows="5" required class="form-control"
+                              placeholder="Respuesta que se enviará automáticamente al cliente..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Prioridad de evaluación (mayor valor = prioridad más alta)</label>
+                    <input type="number" name="prioridad" value="0" min="0" max="100" class="form-control faq-number-input">
+                </div>
+
+                <div class="faq-form-actions">
+                    <button type="submit" class="btn btn-success">Guardar Respuesta</button>
+                    <a href="{{ url_for('admin_chat.faqs') }}" class="btn btn-ghost text-center">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

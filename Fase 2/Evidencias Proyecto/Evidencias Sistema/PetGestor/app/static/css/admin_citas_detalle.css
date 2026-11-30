@@ -1,0 +1,560 @@
+/* ── Admin: Detalle de Cita ───────────────────────── */
+
+.detalle-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.detalle-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.detalle-id {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-family: monospace;
+}
+
+/* ── Grid de info cards ───────────────────────────── */
+.detalle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.info-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+}
+
+.info-card-body {
+    padding: 1.25rem;
+}
+
+.info-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.9rem;
+    align-items: baseline;
+}
+
+.info-row:last-child { margin-bottom: 0; }
+
+.info-row .label {
+    color: var(--text-muted);
+    font-weight: 500;
+    min-width: 90px;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+}
+
+.info-row .value {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* ── Sección de estado ────────────────────────────── */
+.status-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+}
+
+.status-section .info-card-header { color: var(--text); font-weight: 600; }
+
+.status-body {
+    padding: 1.25rem;
+}
+
+.status-current {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.whatsapp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.whatsapp-status.sent    { background: var(--success-lt); color: #15803d; }
+.whatsapp-status.pending { background: var(--warning-lt); color: #b45309; }
+
+html.dark .whatsapp-status.sent    { color: #4ade80; border: 1px solid #166534; }
+html.dark .whatsapp-status.pending { color: #fcd34d; border: 1px solid #92400e; }
+
+/* ── Formulario de estado ─────────────────────────── */
+.estado-form {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: 1.1rem;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.estado-form > div {
+    flex: 1;
+    min-width: 150px;
+}
+
+.estado-form label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.estado-form select,
+.estado-form input[type="text"] {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.estado-form select:focus,
+.estado-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, .12);
+}
+
+/* ── Notas del cliente ────────────────────────────── */
+.notas-card {
+    background: var(--warning-lt);
+    border: 1px solid #fde68a;
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.notas-card .notas-title {
+    font-weight: 600;
+    color: var(--warning);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.notas-card .notas-title--spaced {
+    margin-top: 0.75rem;
+}
+
+.notas-card .notas-text {
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.notas-card .notas-detalles {
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: var(--surface);
+    border-left: 3px solid var(--primary, #1a5f7a);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-top: 0.25rem;
+}
+
+/* ── Barra de acciones inferior ───────────────────── */
+.action-bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 640px) {
+    .detalle-grid { grid-template-columns: 1fr; }
+    .detalle-title { font-size: 1.3rem; }
+}
+
+.val-strong { font-weight: 700; }
+.val-price { color: var(--success); font-weight: 800; font-size: 1.1rem; }
+.header-whatsapp { color: var(--success) !important; }
+.info-row-spaced { margin-bottom: 0.85rem; }
+.btn-group-wrap { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.btn-group-wrap--spaced { margin-top: 1rem; }
+.btn-whatsapp {
+    background: #25D366;
+    color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(37, 211, 102, 0.3);
+    border: none;
+    text-decoration: none;
+}
+.btn-whatsapp:hover {
+    background: #20bd5a;
+    color: #ffffff;
+}
+.form-flex-2 { flex: 2 !important; }
+.btn-align-end { align-self: flex-end; }
+
+/* ── Canal badge en header ─────────────────────────── */
+.canal-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+}
+.canal-tg { background: var(--info-lt); color: var(--info); }
+.canal-wa { background: var(--success-lt); color: #065f46; }
+
+/* ── Panel de Telegram ─────────────────────────────── */
+.info-card--tg    { border-color: var(--info); }
+.header-telegram  { color: #0088cc !important; }
+
+.btn-telegram {
+    background: #229ED9;
+    color: #fff !important;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(34,158,217,.3);
+}
+.btn-telegram:hover { background: #1a8abf; color: #fff; }
+
+/* ── Aviso sin vincular ────────────────────────────── */
+.tg-aviso-box {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    background: var(--warning-lt);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+.tg-aviso-icon  { font-size: 1.3rem; flex-shrink: 0; }
+.tg-aviso-title { font-weight: 700; color: var(--warning); margin-bottom: 0.2rem; }
+.tg-aviso-desc  { color: var(--text-muted); line-height: 1.5; }
+
+/* ── Caja del enlace de vinculación ────────────────── */
+.tg-link-box {
+    background: var(--info-lt);
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+}
+.tg-link-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--info);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+.tg-link-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.tg-link-input {
+    flex: 1;
+    padding: 0.45rem 0.7rem;
+    border: 1.5px solid #bae6fd;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--info);
+    background: var(--surface);
+    cursor: text;
+    min-width: 0;
+}
+.tg-copy-ok {
+    display: none;
+    font-size: 0.8rem;
+    color: var(--success);
+    font-weight: 600;
+    margin-top: 0.4rem;
+}
+
+/* ── Toast de vinculación exitosa ──────────────────── */
+.tg-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--success);
+    color: #fff;
+    padding: 0.9rem 1.4rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,.18);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s, transform 0.35s;
+    z-index: 9999;
+}
+.tg-toast--show { opacity: 1; transform: translateY(0); }
+
+/* ── Panel de Reagendamiento ───────────────────────── */
+.reagendar-section { border-color: var(--warning, #d97706); }
+
+.reagendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reagendar-current-info {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+.reagendar-current-info strong { color: var(--text); }
+
+.reagendar-form input[type="datetime-local"] {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.reagendar-form input[type="datetime-local"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30,58,95,.12);
+}
+
+.req { color: var(--danger, #dc2626); font-size: 0.8em; }
+
+#reagendar-panel {
+    display: none;
+}
+
+/* Badge de disponibilidad */
+.disponibilidad-wrap {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    min-width: 130px;
+}
+
+.disp-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.disp-idle     { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.disp-checking { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+.disp-ok       { background: var(--success-lt); color: #15803d; border: 1px solid #86efac; }
+.disp-conflict { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+.disp-error    { background: var(--warning-lt); color: #b45309; border: 1px solid #fde68a; }
+
+/* Botón warning */
+.btn-warning {
+    background: #d97706;
+    color: #fff !important;
+    border: none;
+    font-weight: 600;
+}
+.btn-warning:hover  { background: #b45309; }
+.btn-warning:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.reagendar-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--info, #0ea5e9);
+}
+
+/* Dark mode */
+html.dark .disp-checking { background: #1e3a8a; color: #93c5fd; border-color: #1d4ed8; }
+html.dark .disp-ok       { background: #132820; color: #4ade80; border-color: #166534; }
+html.dark .disp-conflict { background: #450a0a; color: #f87171; border-color: #991b1b; }
+html.dark .reagendar-form input[type="datetime-local"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* ── Dark mode: Detalle Citas ─────────────────────── */
+html.dark .canal-wa {
+    background: #132820;
+    color: #4ade80;
+    border: 1px solid #166534;
+}
+
+html.dark .header-telegram {
+    color: #38bdf8 !important;
+}
+
+html.dark .tg-aviso-box {
+    background: #332007;
+    border: 1px solid #d97706;
+}
+
+html.dark .tg-aviso-title {
+    color: #fde047;
+}
+
+html.dark .tg-aviso-desc {
+    color: #f3f4f6;
+}
+
+html.dark .tg-link-box {
+    background: #0c2738;
+    border: 1px solid #0284c7;
+}
+
+html.dark .tg-link-label {
+    color: #7dd3fc;
+}
+
+html.dark .tg-link-input {
+    background: var(--surface-2);
+    border: 1.5px solid #0369a1;
+    color: #e2e8f0;
+}
+
+/* ── Detalles y QR Telegram ─────────────────────────── */
+.tg-chat-id-badge {
+    color: var(--text-muted);
+    margin-left: 0.4rem;
+    font-size: 0.82rem;
+}
+
+.tg-qr-details-wrap {
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.tg-details {
+    margin: 0.75rem 0;
+    font-size: 0.85rem;
+}
+
+.tg-details-summary {
+    cursor: pointer;
+    color: #0088cc;
+    font-weight: 500;
+}
+
+.tg-qr-popup-card {
+    margin-top: 0.6rem;
+    padding: 0.6rem;
+    background: #ffffff;
+    border-radius: 8px;
+    display: inline-block;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tg-qr-popup-img {
+    width: 140px;
+    height: 140px;
+    display: block;
+}
+
+.tg-qr-popup-sub {
+    font-size: 0.72rem;
+    color: #64748b;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.tg-manual-form {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tg-manual-input {
+    flex: 1;
+    padding: 0.35rem 0.6rem;
+}
+
+html.dark .tg-details-summary {
+    color: #38bdf8;
+}
+
+html.dark .tg-qr-popup-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+html.dark .tg-qr-popup-sub {
+    color: var(--text-muted);
+}

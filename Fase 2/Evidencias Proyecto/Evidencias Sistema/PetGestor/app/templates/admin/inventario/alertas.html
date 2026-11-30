@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Alertas de Inventario{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_inventario.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Stock <span>Crítico</span></h1>
+        <p>Productos que requieren reabastecimiento urgente</p>
+    </div>
+    <a href="{{ url_for('admin_inventario.index') }}" class="btn btn-ghost">← Volver al inventario</a>
+</div>
+
+{% if productos %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock actual</th>
+                <th>Stock mínimo</th>
+                <th>Reabastecer</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in productos %}
+            <tr>
+                <td><strong>{{ p.nombre }}</strong></td>
+                <td><span class="table-muted-text">{{ p.categoria or '—' }}</span></td>
+                <td>
+                    <span class="stock-critico-val">
+                        {{ p.stock_actual }} {{ p.unidad }}
+                    </span>
+                </td>
+                <td class="table-stock-min">{{ p.stock_minimo }} {{ p.unidad }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('admin_inventario.registrar_entrada', producto_id=p.id) }}"
+                          class="reabastecer-form">
+                        <input type="number" name="cantidad" min="1" value="10"
+                               required
+                               class="reabastecer-qty">
+                        <input type="hidden" name="motivo" value="Reabastecimiento desde alertas">
+                        <button type="submit" class="btn btn-success btn-sm">
+                            Reabastecer
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <div class="card-body">
+        <div class="empty-state">
+            <p class="empty-success-title">Todo en orden</p>
+            <p class="mt-1">No hay productos en nivel crítico de stock.</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,137 @@
+/* ── Página Servicios (cliente) ───────────────────── */
+
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.servicio-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    overflow: hidden;
+}
+
+.servicio-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: var(--shadow-sm);
+}
+
+.servicio-card-body {
+    padding: 1.5rem;
+}
+
+.servicio-nombre {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.servicio-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    min-height: 2.5rem;
+}
+
+.servicio-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.servicio-precio {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.servicio-dur {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+}
+
+/* ── CTA Banner ───────────────────────────────────── */
+.cta-banner {
+    background: var(--primary);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.cta-banner h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.cta-banner p {
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.cta-banner .btn {
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-xs);
+    transition: background var(--transition-fast);
+}
+
+.cta-banner .btn:hover {
+    background: var(--accent-dk);
+    color: white;
+}
+
+/* ── Dark mode: Servicios ─────────────────────────── */
+html.dark .servicio-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .cta-banner {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    color: #f8fafc;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .cta-banner h2 {
+    color: #ffffff;
+}
+
+html.dark .cta-banner p {
+    color: #cbd5e1;
+}
+
+html.dark .cta-banner .btn {
+    background: var(--accent);
+    color: #ffffff !important;
+}
+
+html.dark .cta-banner .btn:hover {
+    background: var(--accent-dk);
+    color: #ffffff !important;
+}

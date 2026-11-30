@@ -1,0 +1,117 @@
+/* ── Admin: Catálogo y Formulario de Servicios ─────── */
+
+.servicios-header-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.servicio-table-id {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.servicio-table-title {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.servicio-table-desc {
+    color: var(--text-muted);
+    font-size: 0.87rem;
+    max-width: 240px;
+    line-height: 1.4;
+}
+
+.servicio-table-price {
+    color: var(--success);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.servicio-duracion-badge {
+    background: var(--primary-lt);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.servicio-badge-activo {
+    background: var(--success-lt);
+    color: #065f46;
+}
+
+.servicio-badge-inactivo {
+    background: var(--danger-lt);
+    color: #991b1b;
+}
+
+html.dark .servicio-badge-activo {
+    background: #132820;
+    color: #4ade80;
+    border: 1px solid #166534;
+}
+html.dark .servicio-badge-inactivo {
+    background: #2c1a1a;
+    color: #f87171;
+    border: 1px solid #991b1b;
+}
+html.dark .servicio-duracion-badge {
+    background: #1e293b;
+    color: #93c5fd;
+    border: 1px solid #2563eb;
+}
+
+.servicio-actions-wrap {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.servicio-actions-wrap form {
+    margin: 0;
+    display: inline;
+}
+
+/* ── Formularios de Crear / Editar Servicio ── */
+.form-card-container {
+    max-width: 580px;
+}
+
+.form-grid-2cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-btn-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.form-btn-actions .btn {
+    flex: 1;
+    justify-content: center;
+}
+
+.admin-subtitle-sm {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 540px) {
+    .form-grid-2cols {
+        grid-template-columns: 1fr;
+    }
+}

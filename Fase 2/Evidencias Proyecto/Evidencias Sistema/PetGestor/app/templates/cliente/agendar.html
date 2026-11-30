@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block title %}Agendar Cita{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/agendar.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Agendar <span>Cita</span></h1>
+        <p>Completa el formulario y nos pondremos en contacto contigo</p>
+    </div>
+</div>
+
+<div class="agendar-layout">
+
+    <!-- ── Formulario ── -->
+    <form method="POST" class="agendar-form-card">
+
+        <!-- Paso 1: Cliente -->
+        <div class="agendar-section">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div>
+                    <div class="step-title">Datos del Cliente</div>
+                    <div class="step-subtitle">Tu información de contacto</div>
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>Nombre completo *</label>
+                    <input type="text" name="nombre" required class="form-control" placeholder="Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>RUT *</label>
+                    <input type="text" name="rut" placeholder="12345678-9" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono *</label>
+                    <input type="tel" name="telefono" required class="form-control" placeholder="+56 9 1234 5678">
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="email" class="form-control" placeholder="tucorreo@email.com">
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 2: Mascota -->
+        <div class="agendar-section">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div>
+                    <div class="step-title">Datos de la Mascota</div>
+                    <div class="step-subtitle">Cuéntanos sobre tu compañero</div>
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>Nombre de la mascota *</label>
+                    <input type="text" name="nombre_mascota" required class="form-control" placeholder="Ej. Toby">
+                </div>
+                <div class="form-group">
+                    <label>Especie</label>
+                    <select name="especie" class="form-control">
+                        <option value="Perro">Perro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Raza</label>
+                    <input type="text" name="raza" placeholder="Ej. Poodle, Mestizo, Golden Retriever..." class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <!-- Paso 3: Servicio -->
+        <div class="agendar-section">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div>
+                    <div class="step-title">Servicio y Horario</div>
+                    <div class="step-subtitle">Elige qué necesita tu mascota y cuéntanos los detalles</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Servicio requerido *</label>
+                <select name="servicio_id" required class="form-control" id="selectServicio">
+                    <option value="">— Seleccione un servicio —</option>
+                    {% for s in servicios %}
+                    <option value="{{ s.id }}">{{ s.nombre }} — ${{ "%.0f"|format(s.precio) }} ({{ s.duracion_min }} min)</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Detalles del servicio (aparece al seleccionar) -->
+            <div class="form-group detalles-servicio-wrap" id="detallesWrap">
+                <label for="detalles_servicio" class="detalles-label">
+                    ¿Cómo lo quieres? Cuéntanos los detalles *
+                    <span class="detalles-hint" id="detallesHint"></span>
+                </label>
+                <textarea
+                    id="detalles_servicio"
+                    name="detalles_servicio"
+                    rows="3"
+                    maxlength="400"
+                    class="form-control detalles-textarea"
+                    placeholder="Describe cómo quieres el servicio..."></textarea>
+                <div class="detalles-char-row">
+                    <span class="detalles-ejemplos" id="detallesEjemplos"></span>
+                    <span class="detalles-char"><span id="detallesCount">0</span>/400</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha y hora solicitada *</label>
+                <input type="datetime-local" name="fecha_hora" required min="{{ now }}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Observaciones adicionales o cuidados especiales</label>
+                <textarea name="notas" rows="2"
+                          placeholder="Alergias, conductas, indicaciones médicas..."
+                          class="form-control"></textarea>
+            </div>
+        </div>
+
+        <!-- Paso 4: Canal de notificación -->
+        <div class="agendar-section">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div>
+                    <div class="step-title">Canal de Notificación</div>
+                    <div class="step-subtitle">¿Cómo quieres recibir la confirmación de tu cita?</div>
+                </div>
+            </div>
+            <div class="canal-selector">
+                <label class="canal-option">
+                    <input type="radio" name="canal_notificacion" value="whatsapp" checked>
+                    <span class="canal-card">
+                        <span class="canal-name">WhatsApp</span>
+                        <span class="canal-desc">Recibirás los mensajes en tu WhatsApp automáticamente</span>
+                    </span>
+                </label>
+                <label class="canal-option">
+                    <input type="radio" name="canal_notificacion" value="telegram">
+                    <span class="canal-card">
+                        <span class="canal-name">Telegram</span>
+                        <span class="canal-desc">Recibirás un enlace para vincular el bot de Telegram tras agendar</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Paso 5: Previsualización IA de peinado (opcional) -->
+        <div class="agendar-section peinado-ia-section" id="peinadoIaSection" data-preview-url="{{ url_for('cliente.peinado_preview') }}">
+            <div class="step-header">
+                <div class="step-number step-ai">5</div>
+                <div>
+                    <div class="step-title">Previsualización IA <span class="badge-ai">IA Beta</span></div>
+                    <div class="step-subtitle">Sube una foto de tu mascota y descríbenos el peinado que quieres ver</div>
+                </div>
+            </div>
+
+            <!-- Descripción libre del peinado -->
+            <div class="form-group">
+                <label for="descripcionPeinado" class="peinado-label">
+                    ¿Qué peinado o corte quieres para tu mascota?
+                </label>
+                <textarea
+                    id="descripcionPeinado"
+                    class="form-control peinado-textarea"
+                    rows="3"
+                    maxlength="300"
+                    placeholder="Ej: Corte tipo osito, pelo corto en el cuerpo y esponjoso en la cabeza y patas…"></textarea>
+                <div class="peinado-char-count"><span id="charCount">0</span>/300</div>
+            </div>
+
+            <!-- Zona de carga de foto -->
+            <div class="foto-upload-zone" id="fotoUploadZone">
+                <input type="file" id="fotoMascota" accept="image/jpeg,image/png,image/webp" class="foto-file-input">
+                <label for="fotoMascota" class="foto-label" id="fotoLabel">
+                    <span class="foto-text">Haz clic o arrastra aquí la foto de tu mascota</span>
+                    <span class="foto-hint">JPG, PNG o WebP · Máx. 10 MB</span>
+                </label>
+                <img id="fotoPreviewOrig" class="foto-preview-orig" alt="Foto original">
+            </div>
+
+            <!-- Botón generar -->
+            <button type="button" id="btnGenerarPeinado" class="btn btn-ai" disabled>
+                <span id="btnAiLabel">Generar Previsualización</span>
+                <span id="btnAiSpinner" class="ai-spinner"></span>
+            </button>
+
+            <!-- Resultado comparativa -->
+            <div id="peinadoResultado" class="peinado-resultado">
+                <div class="peinado-comparativa">
+                    <div class="peinado-img-wrap" title="Haz clic para ampliar">
+                        <span class="peinado-img-label">Original</span>
+                        <div class="peinado-img-container">
+                            <img id="imgOriginalResult" alt="Foto original" class="peinado-img-zoomable">
+                            <span class="zoom-badge">🔍 Ampliar</span>
+                        </div>
+                    </div>
+                    <div class="peinado-flecha">→</div>
+                    <div class="peinado-img-wrap" title="Haz clic para ampliar">
+                        <span class="peinado-img-label">Con peinado</span>
+                        <div class="peinado-img-container">
+                            <img id="imgResultado" alt="Previsualización del peinado" class="peinado-img-zoomable">
+                            <span class="zoom-badge">🔍 Ampliar</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="peinado-disclaimer">
+                    Esta imagen es una <strong>simulación generada por IA</strong> y puede diferir del resultado real.
+                    Es una referencia orientativa del estilo elegido.
+                </p>
+                <button type="button" id="btnNuevoIntento" class="btn btn-outline-sm">Intentar con otra descripción</button>
+            </div>
+
+            <!-- Modal Lightbox para ampliar imagen -->
+            <div id="imageLightbox" class="image-lightbox" aria-hidden="true">
+                <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+                <div class="lightbox-dialog">
+                    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista ampliada">✕</button>
+                    <div class="lightbox-header">
+                        <span id="lightboxCaption" class="lightbox-caption"></span>
+                    </div>
+                    <div class="lightbox-content">
+                        <img id="lightboxImg" src="" alt="Vista ampliada">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensaje de error -->
+            <div id="peinadoError" class="peinado-error"></div>
+        </div>
+
+        <!-- Botón submit -->
+        <div class="agendar-submit">
+            <button type="submit" class="btn btn-success">
+                Solicitar Cita
+            </button>
+        </div>
+    </form>
+
+    <!-- ── Panel lateral ── -->
+    <div class="side-panel">
+        <div class="brand-card">
+            <div class="brand-card-header">
+                <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo PetGestor" width="36" height="36" decoding="async">
+                <div class="brand-name">PetGestor</div>
+                <div class="brand-sub">Peluquería Canina Melipilla</div>
+            </div>
+            <div class="brand-card-body">
+                <div class="brand-info-item">
+                    <div class="label">Ubicación</div>
+                    <div class="value">Melipilla, Región Metropolitana</div>
+                </div>
+                <div class="brand-info-item">
+                    <div class="label">Horario de atención</div>
+                    <div class="value">Lunes a Sábado · 9:00 – 18:00 hrs</div>
+                </div>
+                <div class="brand-info-item">
+                    <div class="label">¿Tienes dudas?</div>
+                    <div class="value">
+                        <a href="{{ url_for('cliente.chat') }}">Escríbenos aquí →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-card">
+            <div class="tips-title">Información importante</div>
+            <ul class="tips-list">
+                <li>Confirmaremos tu cita por teléfono</li>
+                <li>Llega 5 minutos antes de tu hora</li>
+                <li>Puedes cancelar hasta 24 hrs antes</li>
+                <li>Trae la cartola de vacunas si es la primera vez</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/agendar.js') }}"></script>
+{% endblock %}

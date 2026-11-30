@@ -1,0 +1,85 @@
+/* ── Login page ───────────────────────────────────── */
+
+.login-wrap {
+    max-width: 400px;
+    margin: 3.5rem auto;
+}
+
+.login-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.login-card-header {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.login-card-header img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background: white;
+    padding: 4px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 0.75rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.login-card-header .brand { color: var(--text); font-weight: 700; font-size: 1.2rem; }
+.login-card-header .sub   { color: var(--text-muted); font-size: .84rem; margin-top: .2rem; }
+
+.login-card-body {
+    padding: 1.75rem;
+}
+
+.login-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+.login-password-group {
+    margin-bottom: 1.5rem;
+}
+
+.login-submit {
+    width: 100%;
+    padding: .7rem;
+    font-size: 0.95rem;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 1.25rem;
+}
+
+.login-footer a {
+    color: var(--text-muted);
+    font-size: .85rem;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.login-footer a:hover { color: var(--primary); }
+
+/* ── Dark mode: Login ─────────────────────────────── */
+html.dark .login-card-header img {
+    background: #1e2026;
+    border-color: var(--border);
+}
+
+html.dark .login-footer a:hover {
+    color: #60a5fa;
+}

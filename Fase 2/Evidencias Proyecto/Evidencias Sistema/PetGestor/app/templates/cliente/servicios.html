@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Servicios{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/servicios.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Nuestros <span>Servicios</span></h1>
+        <p>Cuidado profesional para tu mejor amigo</p>
+    </div>
+    <a href="{{ url_for('cliente.agendar') }}" class="btn btn-accent">Agendar Cita</a>
+</div>
+
+<div class="servicios-grid">
+    {% for s in servicios %}
+    <div class="servicio-card">
+        <div class="servicio-card-body">
+            <div class="servicio-nombre">{{ s.nombre }}</div>
+            <p class="servicio-desc">
+                {{ s.descripcion or 'Servicio profesional para el cuidado y bienestar de tu mascota.' }}
+            </p>
+            <div class="servicio-footer">
+                <span class="servicio-precio">${{ "%.0f"|format(s.precio) }}</span>
+                <span class="servicio-dur">{{ s.duracion_min }} min</span>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="grid-empty-msg">
+        No hay servicios registrados en este momento.
+    </p>
+    {% endfor %}
+</div>
+
+<div class="cta-banner">
+    <h2>¿Quieres agendar un servicio?</h2>
+    <p>Reserva tu hora en minutos, sin complicaciones.</p>
+    <a href="{{ url_for('cliente.agendar') }}" class="btn">Agendar Cita Ahora</a>
+</div>
+
+{% endblock %}

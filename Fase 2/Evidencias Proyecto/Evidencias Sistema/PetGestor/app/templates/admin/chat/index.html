@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Bandeja de Mensajería{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="chat-inbox-header">
+    <h1>
+        Bandeja de Mensajes
+        {% if pendientes_count > 0 %}
+        <span class="badge-pending">{{ pendientes_count }} pendiente(s)</span>
+        {% endif %}
+    </h1>
+</div>
+
+<div class="filter-tabs">
+    <a href="?estado=abierta"    class="filter-tab {% if estado_filtro=='abierta'    %}active{% endif %}">Abiertas</a>
+    <a href="?estado=respondida" class="filter-tab {% if estado_filtro=='respondida' %}active{% endif %}">Respondidas</a>
+    <a href="?estado=archivada"  class="filter-tab {% if estado_filtro=='archivada'  %}active{% endif %}">Archivadas</a>
+    <a href="?estado=todas"      class="filter-tab {% if estado_filtro=='todas'      %}active{% endif %}">Todas</a>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Remitente</th>
+                <th>Asunto</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for conv in conversaciones %}
+            <tr>
+                <td>{{ conv.id }}</td>
+                <td><strong>{{ conv.cliente.nombre if conv.cliente else conv.nombre_visitante or 'Visitante' }}</strong></td>
+                <td>{{ conv.asunto or '—' }}</td>
+                <td><span class="badge badge-{{ conv.estado }}">{{ conv.estado }}</span></td>
+                <td>{{ conv.creado_en.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>
+                    <div class="table-actions-inline">
+                        <a href="{{ url_for('admin_chat.detalle', conv_id=conv.id) }}" class="btn btn-primary btn-sm">Ver</a>
+                        {% if conv.estado != 'archivada' %}
+                        <form method="POST" action="{{ url_for('admin_chat.archivar', conv_id=conv.id) }}">
+                            <button type="submit" class="btn btn-ghost btn-sm">Archivar</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="table-empty-cell">No hay conversaciones en esta bandeja.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="faq-bottom-nav">
+    <a href="{{ url_for('admin_chat.faqs') }}" class="btn btn-primary">Gestionar Respuestas Automáticas (FAQ)</a>
+</div>
+{% endblock %}

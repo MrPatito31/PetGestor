@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Acceso Administrativo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="login-card-header">
+            <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo PetGestor" width="48" height="48" decoding="async">
+            <div class="brand">PetGestor</div>
+            <div class="sub">Panel Administrativo</div>
+        </div>
+
+        <div class="login-card-body">
+            <h2 class="login-title">Iniciar Sesión</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="email" required class="form-control"
+                           placeholder="admin@petgestor.cl" autocomplete="email">
+                </div>
+                <div class="form-group login-password-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" required class="form-control"
+                           placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary login-submit">
+                    Ingresar al panel
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="{{ url_for('cliente.inicio') }}">Volver al sitio</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

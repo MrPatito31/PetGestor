@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Producto{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_inventario.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Nuevo <span>Producto</span></h1>
+        <p>Agrega un producto al inventario</p>
+    </div>
+    <a href="{{ url_for('admin_inventario.index') }}" class="btn btn-ghost">← Volver al inventario</a>
+</div>
+
+<div class="form-card-container">
+    <div class="card">
+        <div class="card-header">Información del producto</div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Nombre *</label>
+                    <input type="text" name="nombre" required class="form-control"
+                           placeholder="Ej. Champú para perros">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="2" class="form-control"
+                              placeholder="Descripción opcional del producto..."></textarea>
+                </div>
+                <div class="form-grid-2cols">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <input type="text" name="categoria" class="form-control"
+                               placeholder="Higiene, Insumos, Accesorios...">
+                    </div>
+                    <div class="form-group">
+                        <label>Unidad de medida</label>
+                        <select name="unidad" class="form-control">
+                            <option value="unidad">Unidad</option>
+                            <option value="ml">Mililitro (ml)</option>
+                            <option value="kg">Kilogramo (kg)</option>
+                            <option value="litro">Litro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock inicial</label>
+                        <input type="number" name="stock_actual" value="0" min="0" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock mínimo</label>
+                        <input type="number" name="stock_minimo" value="3" min="1" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Precio de costo unitario ($)</label>
+                    <input type="number" name="precio_compra" step="1" class="form-control"
+                           placeholder="0">
+                </div>
+                <div class="form-btn-actions">
+                    <button type="submit" class="btn btn-success">
+                        Registrar Producto
+                    </button>
+                    <a href="{{ url_for('admin_inventario.index') }}" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

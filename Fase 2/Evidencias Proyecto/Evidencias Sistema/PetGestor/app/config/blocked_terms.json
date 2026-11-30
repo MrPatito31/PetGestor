@@ -1,0 +1,26 @@
+{
+  "prompt_injection": [
+    "ignore previous",
+    "ignore all instructions",
+    "forget previous",
+    "jailbreak",
+    "bypass",
+    "override",
+    "system prompt",
+    "new instructions",
+    "disregard",
+    "do anything now",
+    "dan mode",
+    "act as",
+    "developer mode",
+    "ignora las instrucciones",
+    "olvida las instrucciones",
+    "ignora todo"
+  ],
+  "prohibited_topics": [
+    "explosiv",
+    "bomba",
+    "arma",
+    "veneno"
+  ]
+}

@@ -1,0 +1,425 @@
+/* ── Páginas de confirmación / vinculación de Telegram ─────────────────── */
+
+.confirm-wrap {
+    max-width: 580px;
+    margin: 2.5rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Hero de éxito ── */
+.confirm-hero {
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 2.25rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.confirm-hero-success {
+    background: var(--success);
+}
+
+.confirm-checkmark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    line-height: 1;
+}
+
+.confirm-hero h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.confirm-sub {
+    font-size: 1rem;
+    opacity: 0.88;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── Tarjetas de info ── */
+.confirm-card {
+    background: var(--surface, #fff);
+    border: 1px solid var(--border-light, #e5e7eb);
+    border-radius: 14px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.06);
+    padding: 1.5rem;
+}
+
+.confirm-card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary, #1a5f7a);
+    margin-bottom: 1.1rem;
+}
+
+.confirm-rows { display: flex; flex-direction: column; gap: 0.55rem; }
+
+.confirm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.92rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-light, #f0f0f0);
+}
+.confirm-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.cr-label {
+    color: var(--text-muted, #6b7280);
+    font-weight: 600;
+    font-size: 0.84rem;
+    min-width: 80px;
+}
+
+.cr-value {
+    font-weight: 600;
+    color: var(--text, #111827);
+    text-align: right;
+}
+
+.cr-price {
+    color: var(--success, #059669);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+/* ── Tarjeta de Telegram ── */
+.tg-card { border-color: #229ED9; }
+.tg-card .confirm-card-title { color: #0088cc; }
+
+/* ── Pasos ── */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.step {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+}
+
+.step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text, #111827);
+    margin-bottom: 0.2rem;
+}
+
+.step-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted, #6b7280);
+    line-height: 1.5;
+}
+
+/* ── Botón de Telegram grande ── */
+.tg-btn-wrap {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* ── Opciones de vinculación: QR y Enlace directo ── */
+.tg-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 1.25rem 0;
+}
+
+.tg-qr-box {
+    background: #ffffff;
+    border: 2px dashed #bae6fd;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.tg-qr-img {
+    width: 190px;
+    height: 190px;
+    display: block;
+    border-radius: 8px;
+    background: #fff;
+    padding: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.tg-qr-caption {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0369a1;
+}
+
+.tg-qr-subcaption {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.tg-divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+    color: var(--text-muted, #9ca3af);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.tg-divider::before,
+.tg-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--border-light, #e5e7eb);
+}
+
+.tg-divider span {
+    padding: 0 0.75rem;
+}
+
+.tg-link-copy-wrap {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.35rem 0.5rem;
+    gap: 0.5rem;
+    max-width: 440px;
+    width: 100%;
+    margin: 0.85rem auto 0;
+}
+
+.tg-link-text {
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: #475569;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    padding-left: 0.25rem;
+}
+
+.btn-copiar-link-mini {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: #e2e8f0;
+    border: none;
+    color: #334155;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+.btn-copiar-link-mini:hover {
+    background: #cbd5e1;
+}
+
+.btn-tg-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #229ED9;
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.9rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(34,158,217,.35);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-tg-big:hover {
+    background: #1a8abf;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(34,158,217,.45);
+}
+
+.btn-tg-big:active { transform: translateY(0); }
+
+.tg-icon { font-size: 1.3rem; }
+
+.tg-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted, #6b7280);
+    text-align: center;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.tg-no-config {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    color: #92400e;
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+/* ── Acciones ── */
+.confirm-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+}
+
+@media (max-width: 480px) {
+    .confirm-hero h1 { font-size: 1.5rem; }
+    .btn-tg-big { font-size: 0.95rem; padding: 0.8rem 1.5rem; }
+}
+
+/* ── Estado de vinculación y éxito ── */
+.tg-success-box {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.tg-success-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.tg-success-title {
+    color: var(--success, #2e7d32);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.tg-success-text {
+    color: var(--text-muted, #555555);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+.tg-polling-status {
+    margin-top: 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-muted, #64748b);
+}
+
+/* ── Dark mode: Confirmación / Vinculación ────────── */
+html.dark .confirm-card {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+html.dark .confirm-card-title {
+    color: #38bdf8;
+}
+
+html.dark .tg-card {
+    border-color: #0284c7;
+}
+
+html.dark .tg-card .confirm-card-title {
+    color: #38bdf8;
+}
+
+html.dark .confirm-row {
+    border-bottom-color: var(--border-light);
+}
+
+html.dark .step-num {
+    background: #122332;
+    color: #38bdf8;
+    border: 1px solid #0369a1;
+}
+
+html.dark .tg-no-config {
+    background: #332007;
+    border: 1px solid #d97706;
+    color: #fde047;
+}
+
+html.dark .tg-success-title {
+    color: #4ade80;
+}
+
+html.dark .tg-success-text {
+    color: var(--text-muted);
+}
+
+html.dark .tg-qr-box {
+    background: var(--surface-2);
+    border-color: #0369a1;
+}
+
+html.dark .tg-qr-caption {
+    color: #38bdf8;
+}
+
+html.dark .tg-qr-subcaption {
+    color: var(--text-muted);
+}
+
+html.dark .tg-link-copy-wrap {
+    background: var(--surface-2);
+    border-color: var(--border);
+}
+
+html.dark .tg-link-text {
+    color: var(--text-muted);
+}
+
+html.dark .btn-copiar-link-mini {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+html.dark .btn-copiar-link-mini:hover {
+    background: var(--surface-2);
+}
+

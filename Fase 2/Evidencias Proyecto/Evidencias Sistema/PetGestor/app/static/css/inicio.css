@@ -1,0 +1,411 @@
+/* ── CSS exclusivo de la página de inicio cliente ── */
+
+/* ── Hero Section ─────────────────────────────────── */
+.hero {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 500px;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 6s ease;
+    will-change: transform;
+}
+
+.services-grid {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 400px;
+}
+
+.cta-section {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 250px;
+}
+
+.hero:hover .hero-img {
+    transform: scale(1.02);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        rgba(15, 23, 42, 0.88) 0%,
+        rgba(30, 58, 95, 0.75) 50%,
+        rgba(15, 23, 42, 0.25) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 3.5rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: fit-content;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    max-width: 540px;
+    letter-spacing: -0.02em;
+}
+
+.hero-title .highlight {
+    color: #fdba74;
+    position: relative;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+    max-width: 440px;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    transition: background var(--transition-fast);
+}
+
+.btn-hero-primary:hover {
+    background: var(--accent-dk);
+    color: white;
+}
+
+.btn-hero-outline {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-hero-outline:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Trust bar ────────────────────────────────────── */
+.trust-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-xs);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 1rem 1.5rem;
+    flex: 1;
+    min-width: 180px;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    transition: background var(--transition-fast), color var(--transition-fast);
+    position: relative;
+}
+
+.trust-item:last-child { border-right: none; }
+
+.trust-item:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+/* ── Servicios section ────────────────────────────── */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.service-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-xs);
+    border: 1px solid var(--border);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+}
+
+.service-card:hover {
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.service-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.service-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+}
+
+.service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.service-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.service-duration {
+    font-size: 0.78rem;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+
+/* ── CTA Section ──────────────────────────────────── */
+.cta-section {
+    background: var(--primary);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: white;
+    margin-top: 3.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.cta-section h2 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+}
+
+.cta-section p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1.75rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.btn-cta-white {
+    background: white;
+    color: var(--primary);
+    padding: 0.75rem 1.8rem;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    box-shadow: var(--shadow-xs);
+    transition: background var(--transition-fast);
+}
+
+.btn-cta-white:hover {
+    background: var(--surface-2);
+    color: var(--primary-dk);
+}
+
+.btn-cta-ghost {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: white;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-cta-ghost:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero { min-height: 380px; height: auto; }
+    .hero-overlay { padding: 2rem 1.5rem; }
+    .hero-title { font-size: 1.75rem; }
+    .trust-item { min-width: 140px; padding: 0.75rem 1rem; font-size: 0.8rem; }
+    .cta-section { padding: 2.25rem 1.5rem; }
+    .cta-section h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 540px) {
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .trust-item {
+        flex: 1 1 50%;
+        min-width: 130px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ── Dark mode: Inicio ────────────────────────────── */
+html.dark .service-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Botones Hero */
+html.dark .btn-hero-primary {
+    background: var(--accent);
+    color: #ffffff !important;
+}
+
+html.dark .btn-hero-primary:hover {
+    background: var(--accent-dk);
+    color: #ffffff !important;
+}
+
+html.dark .btn-hero-outline {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff !important;
+}
+
+html.dark .btn-hero-outline:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #ffffff !important;
+}
+
+/* Sección CTA inferior */
+html.dark .cta-section {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    color: #f8fafc;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .cta-section h2 {
+    color: #ffffff;
+}
+
+html.dark .cta-section p {
+    color: #cbd5e1;
+}
+
+/* Botón "Agendar Cita Ahora" */
+html.dark .btn-cta-white {
+    background: #ffffff;
+    color: #0f172a !important;
+    border: none;
+    font-weight: 700;
+}
+
+html.dark .btn-cta-white:hover {
+    background: #f1f5f9;
+    color: #020617 !important;
+}
+
+/* Botón "Tengo una Consulta" */
+html.dark .btn-cta-ghost {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+html.dark .btn-cta-ghost:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #ffffff !important;
+}

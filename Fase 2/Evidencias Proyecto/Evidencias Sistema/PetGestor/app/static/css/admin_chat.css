@@ -1,0 +1,188 @@
+/* ── Admin: Mensajería & FAQs ────────────────────────── */
+
+.chat-inbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.chat-inbox-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.badge-pending {
+    background: var(--danger);
+    color: #ffffff;
+    border-radius: 99px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+/* ── Filtros de bandeja ── */
+.filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.filter-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+}
+
+.filter-tab:hover {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--primary-mid);
+}
+
+.filter-tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(26, 95, 122, 0.25);
+}
+
+/* ── Acciones de tabla de chat ── */
+.table-actions-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.table-actions-inline form {
+    display: inline;
+    margin: 0;
+}
+
+.table-empty-cell {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+}
+
+/* ── Toolbar de FAQs ── */
+.faq-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.faq-answer-snippet {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    line-height: 1.4;
+}
+
+.faq-keyword-code {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: var(--primary);
+    max-width: 220px;
+    word-break: break-all;
+}
+
+.faq-badge-active {
+    background: var(--success-lt);
+    color: #065f46;
+}
+
+.faq-badge-inactive {
+    background: var(--danger-lt);
+    color: #991b1b;
+}
+
+/* ── Formulario de FAQ ── */
+.faq-form-container {
+    max-width: 620px;
+    margin-top: 1rem;
+}
+
+.faq-hint {
+    color: var(--text-muted);
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.4rem;
+}
+
+.faq-number-input {
+    width: 140px;
+}
+
+/* ── Dark mode: Admin Chat ────────────────────────── */
+html.dark .faq-badge-active {
+    background: #132820;
+    color: #4ade80;
+    border: 1px solid #166534;
+}
+
+html.dark .faq-badge-inactive {
+    background: #2c1a1a;
+    color: #f87171;
+    border: 1px solid #991b1b;
+}
+
+html.dark .faq-keyword-code {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: #93c5fd;
+}
+
+html.dark .filter-tab {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text-muted);
+}
+
+html.dark .filter-tab:hover {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: #3b82f6;
+}
+
+html.dark .filter-tab.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+.faq-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.faq-bottom-nav {
+    margin-top: 2rem;
+}

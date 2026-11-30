@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}¡Cita Solicitada! — PetGestor{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/confirmacion_telegram.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="confirm-wrap">
+
+    <!-- ── Cabecera ── -->
+    <div class="confirm-hero {% if cita.telegram_chat_id %}confirm-hero-success{% endif %}" id="tg-hero">
+        {% if cita.telegram_chat_id %}
+        <h1>¡Cita confirmada y Telegram vinculado!</h1>
+        <p class="confirm-sub">
+            Tu hora ha sido registrada y tu Telegram está conectado. Recibirás las actualizaciones de tu atención directamente por allí.
+        </p>
+        {% else %}
+        <h1>¡Cita solicitada con éxito!</h1>
+        <p class="confirm-sub">
+            Tu hora ha sido registrada. Solo falta un paso para activar tus avisos en <strong>Telegram</strong>.
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- ── Resumen de la cita ── -->
+    <div class="confirm-card">
+        <div class="confirm-card-title">Resumen de tu cita</div>
+        <div class="confirm-rows">
+            <div class="confirm-row">
+                <span class="cr-label">Mascota</span>
+                <span class="cr-value">{{ cita.mascota.nombre }} ({{ cita.mascota.especie }})</span>
+            </div>
+            <div class="confirm-row">
+                <span class="cr-label">Servicio</span>
+                <span class="cr-value">{{ cita.servicio.nombre }}</span>
+            </div>
+            <div class="confirm-row">
+                <span class="cr-label">Fecha</span>
+                <span class="cr-value">{{ cita.fecha_hora_inicio.strftime('%d/%m/%Y') }}</span>
+            </div>
+            <div class="confirm-row">
+                <span class="cr-label">Hora</span>
+                <span class="cr-value">{{ cita.fecha_hora_inicio.strftime('%H:%M') }} – {{ cita.fecha_hora_fin.strftime('%H:%M') }} hrs</span>
+            </div>
+            <div class="confirm-row">
+                <span class="cr-label">Valor</span>
+                <span class="cr-value cr-price">${{ "%.0f"|format(cita.precio_final) }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Tarjeta de Vinculación con Telegram ── -->
+    <div class="confirm-card tg-card" id="tg-card-section" {% if not cita.telegram_chat_id and link_bot %}data-estado-url="{{ url_for('telegram.estado', cita_id=cita.id) }}"{% endif %}>
+        {% if cita.telegram_chat_id %}
+        <div class="tg-success-box">
+            <div class="tg-success-icon">✅</div>
+            <div class="confirm-card-title tg-success-title">¡Telegram ya vinculado!</div>
+            <p class="tg-success-text">
+                Las confirmaciones y avisos de estado de <strong>{{ cita.mascota.nombre }}</strong> llegarán directo a tu aplicación de Telegram.
+            </p>
+        </div>
+        {% else %}
+        <div class="confirm-card-title">Conecta tu Telegram en 2 pasos</div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                    <div class="step-title">Escanea el código QR o haz clic en el botón</div>
+                    <div class="step-desc">Si estás en tu computador, apunta con la cámara de tu celular al código QR de abajo. Si ya estás en el celular o tienes Telegram en tu PC, presiona el botón.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                    <div class="step-title">Presiona «Iniciar» o «Start» en Telegram</div>
+                    <div class="step-desc">El bot asociará automáticamente tus avisos a esta cita. ¡Y listo!</div>
+                </div>
+            </div>
+        </div>
+
+        {% if link_bot %}
+        <div class="tg-options">
+            <!-- ── Opción A: Código QR para escanear desde PC ── -->
+            <div class="tg-qr-box">
+                <div class="tg-qr-caption">📱 Escanea con tu celular</div>
+                <img src="{{ url_for('telegram.qr', cita_id=cita.id) }}" alt="Código QR para vincular bot de Telegram" class="tg-qr-img">
+                <p class="tg-qr-subcaption">Apunta con la cámara de tu teléfono para abrir Telegram</p>
+            </div>
+
+            <!-- ── Divisor ── -->
+            <div class="tg-divider">
+                <span>o también</span>
+            </div>
+
+            <!-- ── Opción B: Botón directo para abrir Telegram ── -->
+            <div class="tg-btn-wrap">
+                <a href="{{ link_bot }}" target="_blank" rel="noopener noreferrer" class="btn-tg-big" id="btn-tg-vincular">
+                    Abrir bot en Telegram
+                </a>
+
+                <div class="tg-link-copy-wrap">
+                    <span class="tg-link-text" id="tg-direct-link">{{ link_bot }}</span>
+                    <button type="button" class="btn-copiar-link-mini" id="btn-copiar-enlace-tg">Copiar</button>
+                </div>
+
+                <div id="tg-polling-status" class="tg-polling-status">
+                    ⏳ Esperando inicio en Telegram...
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="tg-btn-wrap">
+            <div class="tg-no-config">
+                El bot de Telegram está en proceso de configuración. El administrador podrá asistirte con la confirmación.
+            </div>
+        </div>
+        {% endif %}
+
+        <p class="tg-hint">
+            Una vez que presiones «Iniciar» en Telegram, esta pantalla se actualizará automáticamente.
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- ── Acciones ── -->
+    <div class="confirm-actions">
+        <a href="{{ url_for('cliente.inicio') }}" class="btn btn-ghost">
+            ← Volver al inicio
+        </a>
+        <a href="{{ url_for('cliente.servicios') }}" class="btn btn-primary">
+            Ver más servicios
+        </a>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if not cita.telegram_chat_id and link_bot %}
+<script src="{{ url_for('static', filename='js/confirmacion_telegram.js') }}"></script>
+{% endif %}
+{% endblock %}

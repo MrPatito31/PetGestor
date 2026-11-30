@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block title %}Reporte Financiero{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/finanzas.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reporte.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="fin-page reporte-page">
+
+  {# ══ Encabezado del Reporte ══ #}
+  <div class="fin-header no-print">
+    <div class="fin-header-left">
+      <h1 class="fin-page-title">Reporte <span>Financiero</span></h1>
+      <span class="fin-header-date">
+        Período: {{ desde.strftime('%d/%m/%Y') }} al {{ hasta.strftime('%d/%m/%Y') }}
+      </span>
+    </div>
+    <div class="fin-header-actions">
+      <a href="{{ url_for('admin_finanzas.index') }}" class="btn btn-ghost">
+        Volver a Finanzas
+      </a>
+      <a href="{{ url_for('admin_finanzas.exportar_reporte', formato='xlsx', desde=desde.isoformat(), hasta=hasta.isoformat()) }}"
+         class="btn btn-success"
+         title="Descargar archivo Excel con tablas y formato">
+        Exportar Excel (.xlsx)
+      </a>
+      <a href="{{ url_for('admin_finanzas.exportar_reporte', formato='csv', desde=desde.isoformat(), hasta=hasta.isoformat()) }}"
+         class="btn btn-ghost"
+         title="Descargar archivo CSV compatible con cualquier hoja de cálculo">
+        Descargar CSV
+      </a>
+      <button type="button" class="btn btn-ghost" id="btn-print-reporte" title="Imprimir reporte o guardar como PDF">
+        Imprimir
+      </button>
+    </div>
+  </div>
+
+  {# Cabecera imprimible (sólo visible en papel/PDF) #}
+  <div class="reporte-print-header only-print">
+    <h2>PetGestor — Reporte Financiero</h2>
+    <p>Período evaluado: {{ desde.strftime('%d/%m/%Y') }} al {{ hasta.strftime('%d/%m/%Y') }}</p>
+  </div>
+
+  {# ══ Filtro de Período ══ #}
+  <div class="fin-card reporte-filter-card no-print">
+    <div class="fin-card-header">
+      <span class="fin-card-title">Rango de fechas</span>
+    </div>
+    <form method="GET" action="{{ url_for('admin_finanzas.reporte') }}" class="reporte-filter-form">
+      <div class="filter-group">
+        <label>Desde</label>
+        <input type="date" name="desde" id="f-desde" value="{{ desde.isoformat() }}" class="f-input" required>
+      </div>
+      <div class="filter-group">
+        <label>Hasta</label>
+        <input type="date" name="hasta" id="f-hasta" value="{{ hasta.isoformat() }}" class="f-input" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm btn-align-end">
+        Generar reporte
+      </button>
+      <div class="reporte-quick-links">
+        <button type="button" class="quick-btn" data-range="este-mes">Este mes</button>
+        <button type="button" class="quick-btn" data-range="mes-anterior">Mes anterior</button>
+        <button type="button" class="quick-btn" data-range="ultimos-30">Últimos 30 días</button>
+      </div>
+    </form>
+  </div>
+
+  {# ══ KPIs Principales del Período ══ #}
+  <div class="reporte-kpi-grid">
+    <div class="reporte-kpi ingresos">
+      <div class="kpi-label">Total Ingresos</div>
+      <div class="kpi-value green">${{ "%.0f"|format(balance.total_ingresos) }}</div>
+      <div class="kpi-sub">{{ balance.dias|length }} días con actividad</div>
+    </div>
+
+    <div class="reporte-kpi egresos">
+      <div class="kpi-label">Total Egresos</div>
+      <div class="kpi-value red">${{ "%.0f"|format(balance.total_egresos) }}</div>
+      <div class="kpi-sub">Gastos operativos</div>
+    </div>
+
+    <div class="reporte-kpi neto {{ 'pos' if balance.es_positivo else 'neg' }}">
+      <div class="kpi-label">Ganancia Neta</div>
+      <div class="kpi-value {{ 'green' if balance.es_positivo else 'red' }}">
+        {{ '+' if balance.es_positivo else '' }}${{ "%.0f"|format(balance.ganancia_neta) }}
+      </div>
+      <div class="kpi-sub">Balance final del período</div>
+    </div>
+
+    <div class="reporte-kpi margen">
+      <div class="kpi-label">Margen Neto</div>
+      <div class="kpi-value {{ 'green' if margen_rentabilidad >= 0 else 'red' }}">
+        {{ margen_rentabilidad }}%
+      </div>
+      <div class="kpi-sub">Sobre ingresos totales</div>
+    </div>
+  </div>
+
+  {# ══ Resumen por Método de Pago ══ #}
+  <div class="fin-card reporte-section">
+    <div class="fin-card-header">
+      <span class="fin-card-title">Desglose de ingresos por método de pago</span>
+    </div>
+    {% if metodos_pago %}
+    <div class="metodos-grid">
+      {% for metodo, datos in metodos_pago.items() %}
+      {% set pct = (datos.total / balance.total_ingresos * 100)|round(1) if balance.total_ingresos > 0 else 0 %}
+      <div class="metodo-card">
+        <div class="metodo-top">
+          <span class="metodo-name">{{ metodo }}</span>
+          <span class="metodo-count">{{ datos.cantidad }} op.</span>
+        </div>
+        <div class="metodo-monto">${{ "%.0f"|format(datos.total) }}</div>
+        <div class="metodo-bar">
+          <div class="metodo-bar-fill" data-pct="{{ pct }}"></div>
+        </div>
+        <div class="metodo-pct">{{ pct }}% del total</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="reporte-empty">
+      <p>No hay ingresos registrados en el período seleccionado.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {# ══ Tabla de Resumen Diario ══ #}
+  <div class="fin-card reporte-section">
+    <div class="fin-card-header">
+      <span class="fin-card-title">Evolución diaria del período</span>
+      <span class="fin-pill">{{ balance.dias|length }} fechas</span>
+    </div>
+    <div class="htable-wrap">
+      <table class="htable">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th class="col-r">Ingresos</th>
+            <th class="col-r">Egresos</th>
+            <th class="col-r">Ganancia del día</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for dia in balance.dias %}
+          <tr>
+            <td class="col-fecha">{{ dia.fecha }}</td>
+            <td class="col-r"><span class="monto-ing">${{ "%.0f"|format(dia.ingresos) }}</span></td>
+            <td class="col-r"><span class="monto-egr">${{ "%.0f"|format(dia.egresos) }}</span></td>
+            <td class="col-r">
+              <span class="{{ 'monto-ing' if dia.ganancia >= 0 else 'monto-egr' }}">
+                {{ '+' if dia.ganancia >= 0 else '' }}${{ "%.0f"|format(dia.ganancia) }}
+              </span>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4">
+              <div class="htable-empty">Sin movimientos diarios registrados en este rango de fechas.</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        {% if balance.dias %}
+        <tfoot>
+          <tr class="tfoot-totals">
+            <td><strong>Total Período</strong></td>
+            <td class="col-r monto-ing"><strong>${{ "%.0f"|format(balance.total_ingresos) }}</strong></td>
+            <td class="col-r monto-egr"><strong>${{ "%.0f"|format(balance.total_egresos) }}</strong></td>
+            <td class="col-r {{ 'monto-ing' if balance.es_positivo else 'monto-egr' }}">
+              <strong>{{ '+' if balance.es_positivo else '' }}${{ "%.0f"|format(balance.ganancia_neta) }}</strong>
+            </td>
+          </tr>
+        </tfoot>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+
+  {# ══ Tabla Detallada de Movimientos ══ #}
+  <div class="fin-card reporte-section">
+    <div class="fin-card-header">
+      <span class="fin-card-title">Detalle individual de movimientos</span>
+      <span class="fin-pill">{{ movimientos|length }} registros</span>
+    </div>
+    <div class="htable-wrap">
+      <table class="htable">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Método / Comprobante</th>
+            <th class="col-r">Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in movimientos %}
+          <tr class="row-{{ m.tipo }}">
+            <td class="col-fecha">{{ m.fecha.strftime('%d/%m/%Y') if m.fecha.strftime is defined else m.fecha }}</td>
+            <td>
+              {% if m.tipo == 'ingreso' %}
+                <span class="badge-tipo ing">+ Ingreso</span>
+              {% else %}
+                <span class="badge-tipo egr">− Egreso</span>
+              {% endif %}
+            </td>
+            <td><span class="badge-met">{{ m.categoria }}</span></td>
+            <td class="col-desc">{{ m.descripcion }}</td>
+            <td><span class="badge-met">{{ m.metodo_o_comp }}</span></td>
+            <td class="col-r">
+              <span class="{{ 'monto-ing' if m.tipo == 'ingreso' else 'monto-egr' }}">
+                {{ '+' if m.tipo == 'ingreso' else '−' }}${{ "%.0f"|format(m.monto) }}
+              </span>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6">
+              <div class="htable-empty">No hay transacciones individuales registradas en este período.</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/reporte.js') }}"></script>
+{% endblock %}
